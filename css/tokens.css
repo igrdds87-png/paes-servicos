@@ -1,16 +1,18 @@
 /* ==========================================================================
-   PAES Serviços — Design Tokens & Theme System
+   PAES Serviços — Design Tokens & Automatic System Theme (Light / Dark)
    Nordic Architectural Minimalism (Snøhetta / Arup / KONE reference)
    ========================================================================== */
 
 :root {
-  /* Core Palette — Pastel Ice Blue & Scandinavian Light */
+  color-scheme: light dark;
+
+  /* Core Palette — Light Mode Default (Pastel Ice Blue) */
   --bg-primary: #F4F7FB;
   --bg-secondary: #EEF3F9;
-  --surface-subtle: #E6EEF7;
+  --surface-subtle: #E8EFF8;
   --surface-elevated: #DCE7F4;
-  --surface-glass: rgba(244, 247, 251, 0.78);
-  --surface-card: rgba(230, 238, 247, 0.58);
+  --surface-glass: rgba(244, 247, 251, 0.8);
+  --surface-card: rgba(232, 239, 248, 0.65);
 
   /* Brand Accents */
   --accent-primary: #5B7BA6;
@@ -19,23 +21,24 @@
   --accent-deep: #16264C;
 
   /* Typography Colors */
-  --text-primary: #1E2B3C;
-  --text-secondary: #5A6B80;
-  --text-muted: #7C8CA0;
+  --text-primary: #16264C;
+  --text-secondary: #52647A;
+  --text-muted: #76889E;
   --text-inverse: #F4F7FB;
 
   /* Architectural Hairline Borders */
   --border-hairline: rgba(22, 38, 76, 0.08);
-  --border-subtle: rgba(22, 38, 76, 0.14);
-  --border-accent: rgba(91, 123, 166, 0.36);
+  --border-subtle: rgba(22, 38, 76, 0.15);
+  --border-accent: rgba(91, 123, 166, 0.38);
 
   /* Image Tonal Veil */
   --image-veil: linear-gradient(
     180deg,
-    rgba(22, 38, 76, 0.08) 0%,
+    rgba(22, 38, 76, 0.06) 0%,
     rgba(91, 123, 166, 0.14) 100%
   );
   --image-filter: saturate(0.76) contrast(0.96) brightness(1.01);
+  --logo-filter: none;
 
   /* Typography Scale */
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -55,40 +58,69 @@
   --radius-pill: 999px;
 
   /* Motion Curves */
-  --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Automatic Dark Mode — Matte Slate Blue */
+/* Explicit Light Mode Alignment */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-primary: #F4F7FB;
+    --bg-secondary: #EEF3F9;
+    --surface-subtle: #E8EFF8;
+    --surface-elevated: #DCE7F4;
+    --surface-glass: rgba(244, 247, 251, 0.8);
+    --surface-card: rgba(232, 239, 248, 0.65);
+
+    --accent-primary: #5B7BA6;
+    --accent-soft: #7D9BC1;
+    --accent-tint: rgba(91, 123, 166, 0.12);
+    --accent-deep: #16264C;
+
+    --text-primary: #16264C;
+    --text-secondary: #52647A;
+    --text-muted: #76889E;
+    --text-inverse: #F4F7FB;
+
+    --border-hairline: rgba(22, 38, 76, 0.08);
+    --border-subtle: rgba(22, 38, 76, 0.15);
+    --border-accent: rgba(91, 123, 166, 0.38);
+
+    --logo-filter: none;
+  }
+}
+
+/* Automatic Dark Mode — Matte Midnight Slate Blue */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg-primary: #0F1622;
-    --bg-secondary: #131C2B;
-    --surface-subtle: #172234;
-    --surface-elevated: #1E2C42;
-    --surface-glass: rgba(15, 22, 34, 0.8);
-    --surface-card: rgba(23, 34, 52, 0.65);
+    --bg-primary: #0B111B;
+    --bg-secondary: #0E1624;
+    --surface-subtle: #121B2B;
+    --surface-elevated: #19253A;
+    --surface-glass: rgba(11, 17, 27, 0.82);
+    --surface-card: rgba(18, 27, 43, 0.78);
 
-    --accent-primary: #9AB4D6;
-    --accent-soft: #7D9BC1;
-    --accent-tint: rgba(154, 180, 214, 0.14);
-    --accent-deep: #E8F0FA;
+    --accent-primary: #8FAFD8;
+    --accent-soft: #7396C4;
+    --accent-tint: rgba(143, 175, 216, 0.15);
+    --accent-deep: #ECF2FA;
 
-    --text-primary: #EDF3FA;
-    --text-secondary: #98AAC0;
-    --text-muted: #6E829B;
-    --text-inverse: #0F1622;
+    --text-primary: #ECF2FA;
+    --text-secondary: #94A6BE;
+    --text-muted: #6C809A;
+    --text-inverse: #0B111B;
 
-    --border-hairline: rgba(154, 180, 214, 0.11);
-    --border-subtle: rgba(154, 180, 214, 0.2);
-    --border-accent: rgba(154, 180, 214, 0.42);
+    --border-hairline: rgba(154, 180, 214, 0.12);
+    --border-subtle: rgba(154, 180, 214, 0.22);
+    --border-accent: rgba(143, 175, 216, 0.45);
 
     --image-veil: linear-gradient(
       180deg,
-      rgba(15, 22, 34, 0.18) 0%,
-      rgba(15, 22, 34, 0.38) 100%
+      rgba(11, 17, 27, 0.22) 0%,
+      rgba(11, 17, 27, 0.44) 100%
     );
-    --image-filter: saturate(0.72) contrast(1.02) brightness(0.86);
+    --image-filter: saturate(0.72) contrast(1.03) brightness(0.84);
+    --logo-filter: brightness(0) invert(0.95) sepia(0.08) hue-rotate(185deg) saturate(1.1);
   }
 }

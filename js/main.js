@@ -56,7 +56,10 @@ function bootstrap() {
   const scroll = initScrollSystem();
   initQualifier();
   initNavigation(scroll.scrollToTarget);
-  initPreloader(scroll.playHeroReveal);
+  initPreloader({
+    onHeavyReveal: scroll.playHeavyReveal,
+    onUnlockScroll: scroll.unlockScroll,
+  });
 }
 
 if (document.readyState === 'loading') {

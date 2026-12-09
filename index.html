@@ -8,8 +8,9 @@
     name="description"
     content="PAES Serviços: terceirização de mão de obra e gestão de facilities em Macapá/AP. Equipes treinadas, operação enxuta e continuidade garantida para empresas, condomínios, clínicas e instituições."
   />
-  <meta name="theme-color" content="#EEF3F9" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0F1622" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#F4F7FB" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B111B" media="(prefers-color-scheme: dark)" />
 
   <!-- Typography: Plus Jakarta Sans (ExtraLight 200 to SemiBold 600) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,32 +27,22 @@
 </head>
 <body>
   <!-- ======================================================================
-       PRELOADER — Editorial Architectural Opening (~4.0s + Curtain Wipe)
+       PRELOADER — 4-Act Cinematic Logo Formation -> FLIP Glide -> Heavy Open
        ====================================================================== -->
   <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Abrindo PAES Serviços">
-    <div class="preloader__lines" aria-hidden="true">
-      <span class="preloader__line preloader__line--left" id="preloader-line-left"></span>
-      <span class="preloader__line preloader__line--right" id="preloader-line-right"></span>
-    </div>
-
-    <div class="preloader__stage">
-      <div class="preloader__wordmark-mask">
-        <span class="preloader__wordmark" id="preloader-wordmark">PAES</span>
-      </div>
-
-      <div class="preloader__frame" id="preloader-frame" aria-hidden="true">
+    <div class="preloader__curtain" id="preloader-curtain" aria-hidden="true"></div>
+    <div class="preloader__logo-stage" id="preloader-logo-stage">
+      <div class="preloader__logo-wrap" id="preloader-logo-wrap">
         <img
-          src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=960&q=80"
-          alt=""
-          class="preloader__photo"
-          id="preloader-photo"
+          src="./assets/logo-paes.png"
+          alt="PAES Serviços"
+          class="preloader__logo"
+          id="preloader-logo"
+          width="804"
+          height="282"
           loading="eager"
-          decoding="async"
+          decoding="sync"
         />
-      </div>
-
-      <div class="preloader__caption-mask">
-        <span class="preloader__caption" id="preloader-caption">SERVIÇOS · MACAPÁ</span>
       </div>
     </div>
   </div>
@@ -66,9 +57,10 @@
           src="./assets/logo-paes.png"
           alt="PAES Serviços"
           class="brand-logo__img"
-          width="92"
-          height="32"
-          decoding="async"
+          id="header-logo-img"
+          width="86"
+          height="30"
+          decoding="sync"
           onerror="this.parentElement.classList.add('is-fallback')"
         />
         <span class="brand-logo__fallback">PAES</span>
@@ -125,45 +117,34 @@
     <section class="hero" id="hero">
       <div class="container hero__grid">
         <div class="hero__content">
-          <span class="eyebrow hero-stagger">Gestão de Facilities &amp; Terceirização Operacional</span>
+          <span class="eyebrow hero-eyebrow">Gestão de Facilities &amp; Terceirização Operacional</span>
 
-          <h1 class="display-title hero__title hero-stagger">
-            A parceria que simplifica e impulsiona.
+          <h1 class="display-title hero__title" aria-label="A parceria que simplifica e impulsiona.">
+            <span class="line-mask"><span class="line-inner hero-line">A parceria</span></span>
+            <span class="line-mask"><span class="line-inner hero-line">que simplifica</span></span>
+            <span class="line-mask"><span class="line-inner hero-line">e impulsiona.</span></span>
           </h1>
 
-          <p class="lead-text hero__subtitle hero-stagger">
+          <p class="lead-text hero__subtitle hero-sub">
             Assumimos a operação, o treinamento e a gestão de equipes para que sua empresa foque
             exclusivamente no que faz de melhor.
           </p>
 
-          <div class="hero__actions hero-stagger">
-            <a href="#proposta" class="btn btn-primary">
-              <span>Solicitar Orçamento</span>
-              <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
+          <a href="#metodo" class="scroll-cue hero-bottom" aria-label="Role para baixo até a próxima seção">
+            <span class="scroll-cue__line" aria-hidden="true">
+              <span class="scroll-cue__runner"></span>
+            </span>
+            <span class="scroll-cue__text">Role para baixo</span>
+          </a>
 
-            <a href="#servicos" class="btn-link">
-              <span>Conhecer áreas de atuação</span>
-              <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-          </div>
-
-          <div class="hero__meta-strip hero-stagger">
+          <div class="hero__meta-strip hero-bottom">
             <div class="hero__meta-item">
               <span class="hero__meta-label">Atuação</span>
-              <span class="hero__meta-value">Macapá — AP · B2B</span>
+              <span class="hero__meta-value">Macapá — AP</span>
             </div>
             <div class="hero__meta-item">
               <span class="hero__meta-label">Escopo</span>
-              <span class="hero__meta-value">8 Frentes Operacionais</span>
-            </div>
-            <div class="hero__meta-item">
-              <span class="hero__meta-label">Continuidade</span>
-              <span class="hero__meta-value">Programa Reserva PAES</span>
+              <span class="hero__meta-value">8 Áreas de Atuação</span>
             </div>
           </div>
         </div>

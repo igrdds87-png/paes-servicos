@@ -42,13 +42,21 @@ export function initScrollSystem() {
     }
   }
 
-  // Prepare Hero elements for dragged entrance once preloader lifts
+  // Prepare Header nav & Hero elements for Act 4 heavy reveal
   if (hasGSAP && !prefersReduced) {
-    window.gsap.set('.hero-stagger', { y: 28, opacity: 0 });
-    window.gsap.set('.hero-media-reveal', {
-      clipPath: 'inset(10% 0% 0% 0%)',
+    window.gsap.set('.site-nav__link, .site-nav .btn-pastel, .menu-toggle', {
+      y: -12,
       opacity: 0,
     });
+    window.gsap.set('.hero-eyebrow', { y: 16, opacity: 0 });
+    window.gsap.set('.hero-line', { yPercent: 108, opacity: 0 });
+    window.gsap.set('.hero-sub', { y: 20, opacity: 0 });
+    window.gsap.set('.hero-bottom', { y: 18, opacity: 0 });
+    window.gsap.set('.hero-media-reveal', {
+      clipPath: 'inset(100% 0% 0% 0%)',
+      opacity: 1,
+    });
+    window.gsap.set('.hero__image', { scale: 1.12 });
   }
 
   // 2. Dragged Reveal for Editorial Sections
@@ -97,42 +105,107 @@ export function initScrollSystem() {
   // 3. Horizontal "Story" Showcase (Desktop Pin+Scrub / Mobile Native Touch Swipe)
   const storyApi = initHorizontalStories(lenis, hasGSAP, prefersReduced);
 
-  // Trigger Hero entrance right as Preloader curtain rises (150ms continuity offset)
-  function playHeroReveal() {
-    if (lenis) {
-      lenis.start();
+  // Act 4 Heavy Reveal: triggered ONLY after logo locks at top-left
+  function playHeavyReveal(immediate = false) {
+    if (!hasGSAP || prefersReduced || immediate) {
+      if (hasGSAP) {
+        window.gsap.set(
+          '.site-nav__link, .site-nav .btn-pastel, .menu-toggle, .hero-eyebrow, .hero-line, .hero-sub, .hero-bottom, .hero-media-reveal, .hero__image',
+          { clearProps: 'all' }
+        );
+      }
+      return;
     }
 
-    if (!hasGSAP || prefersReduced) return;
+    const tl = window.gsap.timeline();
 
-    const tl = window.gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.to('.hero-stagger', {
-      y: 0,
-      opacity: 1,
-      duration: 0.95,
-      stagger: 0.085,
-      delay: 0.15,
-    })
+    // 1. Header navigation items glide in discreetly
+    tl.to(
+      '.site-nav__link, .site-nav .btn-pastel, .menu-toggle',
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.75,
+        stagger: 0.055,
+        ease: 'power4.out',
+      },
+      0.16
+    )
+      // 2. Hero eyebrow
+      .to(
+        '.hero-eyebrow',
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          ease: 'power4.out',
+        },
+        0.22
+      )
+      // 3. Hero headline rises line-by-line from invisible masks
+      .to(
+        '.hero-line',
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 1.05,
+          stagger: 0.1,
+          ease: 'power4.out',
+        },
+        0.26
+      )
+      // 4. Hero architectural image: heavy clip-path wipe + continuous zoom-out (1.12 -> 1.0)
       .to(
         '.hero-media-reveal',
         {
           clipPath: 'inset(0% 0% 0% 0%)',
-          opacity: 1,
-          duration: 1.1,
+          duration: 1.12,
+          ease: 'expo.inOut',
         },
-        0.15
+        0.18
       )
-      .fromTo(
+      .to(
         '.hero__image',
-        { yPercent: 5, scale: 1.1 },
-        { yPercent: 0, scale: 1.05, duration: 1.25, ease: 'power3.out' },
-        0.15
+        {
+          scale: 1,
+          duration: 1.38,
+          ease: 'power3.out',
+        },
+        0.18
+      )
+      // 5. Subtitle + "Role para baixo" cue + 2 base metadata blocks cascade last
+      .to(
+        '.hero-sub',
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.85,
+          ease: 'power3.out',
+        },
+        0.52
+      )
+      .to(
+        '.hero-bottom',
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: 'power3.out',
+        },
+        0.64
       );
+  }
 
-    // Refresh ScrollTrigger measurements once layout settles
-    window.setTimeout(() => {
-      window.ScrollTrigger.refresh();
-    }, 350);
+  function unlockScroll() {
+    if (lenis) {
+      lenis.start();
+    }
+    if (hasGSAP) {
+      window.setTimeout(() => {
+        window.ScrollTrigger.refresh();
+      }, 150);
+    }
   }
 
   function scrollToTarget(selector) {
@@ -147,7 +220,8 @@ export function initScrollSystem() {
 
   return {
     lenis,
-    playHeroReveal,
+    playHeavyReveal,
+    unlockScroll,
     scrollToTarget,
     storyApi,
   };
