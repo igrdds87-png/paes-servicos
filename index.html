@@ -1075,6 +1075,11 @@
     @media (max-width: 1023px) {
       :root {
         --header-h: 58px;
+        --gutter: 28px;
+      }
+
+      .site-header {
+        border-bottom-color: transparent;
       }
 
       .header-nav,
@@ -1084,38 +1089,49 @@
 
       .menu-toggle {
         display: inline-flex;
+        border-color: transparent;
       }
 
       #header-logo {
         height: 22px;
       }
 
-      /* Hero compacta e arquitetônica como no PC */
+      .eyebrow {
+        font-size: 9.5px;
+        letter-spacing: 0.14em;
+      }
+
+      /* Hero limpa e enquadrada na primeira tela com respiro */
       .hero {
-        min-height: auto;
-        padding-top: calc(var(--header-h) + 18px);
-        padding-bottom: 36px;
-        align-items: flex-start;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: stretch;
+        padding-top: calc(var(--header-h) + 24px);
+        padding-bottom: 32px;
       }
 
       .hero-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 22px;
       }
 
       .hero-title {
-        font-size: clamp(2rem, 8.6vw, 2.75rem);
-        margin-top: 12px;
+        font-size: clamp(1.95rem, 8vw, 2.45rem);
+        line-height: 1.08;
+        margin-top: 14px;
       }
 
       .hero-subtitle {
-        margin-top: 12px;
-        font-size: 0.9rem;
-        line-height: 1.5;
+        margin-top: 14px;
+        font-size: 0.88rem;
+        line-height: 1.6;
+        max-width: 34ch;
       }
 
       .scroll-cue {
-        margin-top: 16px;
+        margin-top: 18px;
         font-size: 10px;
       }
 
@@ -1124,38 +1140,51 @@
       }
 
       .hero-meta {
-        margin-top: 14px;
-        padding-top: 14px;
+        margin-top: 22px;
+        padding-top: 16px;
         max-width: 100%;
-        gap: 16px;
+        gap: 18px;
       }
 
       .meta-value {
-        font-size: 13.5px;
+        font-size: 13px;
+        font-weight: 300;
       }
 
       .hero-visual {
-        aspect-ratio: 16 / 10;
-        max-height: 30svh;
+        aspect-ratio: 16 / 9;
+        max-height: 26svh;
+        margin-top: 8px;
       }
 
       .hero-caption {
-        left: 10px;
-        bottom: 10px;
-        font-size: 8.5px;
-        padding: 6px 10px;
+        display: none;
       }
 
       .section {
-        padding: 48px 0;
+        padding: 64px 0;
+      }
+
+      .section-title {
+        font-size: clamp(1.55rem, 6.8vw, 2.1rem);
       }
 
       .section-head {
-        margin-bottom: 28px;
+        margin-bottom: 32px;
+      }
+
+      .pillar-card {
+        padding: 20px 22px;
+        gap: 12px;
+      }
+
+      .builder-card {
+        padding: 22px 20px;
+        gap: 20px;
       }
 
       .segments-strip {
-        padding: 32px 0;
+        padding: 40px 0;
       }
 
       .section-head,
