@@ -1092,9 +1092,9 @@
 
       /* Hero compacta e arquitetônica como no PC */
       .hero {
-        min-height: 100svh;
+        min-height: auto;
         padding-top: calc(var(--header-h) + 18px);
-        padding-bottom: 24px;
+        padding-bottom: 36px;
         align-items: flex-start;
       }
 
@@ -1144,6 +1144,18 @@
         bottom: 10px;
         font-size: 8.5px;
         padding: 6px 10px;
+      }
+
+      .section {
+        padding: 48px 0;
+      }
+
+      .section-head {
+        margin-bottom: 28px;
+      }
+
+      .segments-strip {
+        padding: 32px 0;
       }
 
       .section-head,
@@ -1834,9 +1846,9 @@
         scrollTrigger: {
           trigger: storiesPin,
           start: 'top top',
-          end: () => `+=${Math.max(getScrollDistance(), window.innerWidth * 2)}`,
+          end: () => `+=${Math.max(getScrollDistance() * 1.8, window.innerHeight * 4.5)}`,
           pin: true,
-          scrub: 0.65,
+          scrub: 1.2,
           invalidateOnRefresh: true,
           anticipatePin: 1,
           onUpdate: (self) => {
