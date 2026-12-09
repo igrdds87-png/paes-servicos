@@ -1,0 +1,94 @@
+/* ==========================================================================
+   PAES Serviços — Design Tokens & Theme System
+   Nordic Architectural Minimalism (Snøhetta / Arup / KONE reference)
+   ========================================================================== */
+
+:root {
+  /* Core Palette — Pastel Ice Blue & Scandinavian Light */
+  --bg-primary: #F4F7FB;
+  --bg-secondary: #EEF3F9;
+  --surface-subtle: #E6EEF7;
+  --surface-elevated: #DCE7F4;
+  --surface-glass: rgba(244, 247, 251, 0.78);
+  --surface-card: rgba(230, 238, 247, 0.58);
+
+  /* Brand Accents */
+  --accent-primary: #5B7BA6;
+  --accent-soft: #7D9BC1;
+  --accent-tint: rgba(91, 123, 166, 0.12);
+  --accent-deep: #16264C;
+
+  /* Typography Colors */
+  --text-primary: #1E2B3C;
+  --text-secondary: #5A6B80;
+  --text-muted: #7C8CA0;
+  --text-inverse: #F4F7FB;
+
+  /* Architectural Hairline Borders */
+  --border-hairline: rgba(22, 38, 76, 0.08);
+  --border-subtle: rgba(22, 38, 76, 0.14);
+  --border-accent: rgba(91, 123, 166, 0.36);
+
+  /* Image Tonal Veil */
+  --image-veil: linear-gradient(
+    180deg,
+    rgba(22, 38, 76, 0.08) 0%,
+    rgba(91, 123, 166, 0.14) 100%
+  );
+  --image-filter: saturate(0.76) contrast(0.96) brightness(1.01);
+
+  /* Typography Scale */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --tracking-display: -0.03em;
+  --tracking-tight: -0.02em;
+  --tracking-label: 0.15em;
+
+  /* Spacing & Layout */
+  --container-max: 1360px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section-space: clamp(5rem, 11vw, 9.5rem);
+  --header-height: 74px;
+
+  /* Radii — Architectural Precision */
+  --radius-sharp: 2px;
+  --radius-subtle: 4px;
+  --radius-pill: 999px;
+
+  /* Motion Curves */
+  --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Automatic Dark Mode — Matte Slate Blue */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #0F1622;
+    --bg-secondary: #131C2B;
+    --surface-subtle: #172234;
+    --surface-elevated: #1E2C42;
+    --surface-glass: rgba(15, 22, 34, 0.8);
+    --surface-card: rgba(23, 34, 52, 0.65);
+
+    --accent-primary: #9AB4D6;
+    --accent-soft: #7D9BC1;
+    --accent-tint: rgba(154, 180, 214, 0.14);
+    --accent-deep: #E8F0FA;
+
+    --text-primary: #EDF3FA;
+    --text-secondary: #98AAC0;
+    --text-muted: #6E829B;
+    --text-inverse: #0F1622;
+
+    --border-hairline: rgba(154, 180, 214, 0.11);
+    --border-subtle: rgba(154, 180, 214, 0.2);
+    --border-accent: rgba(154, 180, 214, 0.42);
+
+    --image-veil: linear-gradient(
+      180deg,
+      rgba(15, 22, 34, 0.18) 0%,
+      rgba(15, 22, 34, 0.38) 100%
+    );
+    --image-filter: saturate(0.72) contrast(1.02) brightness(0.86);
+  }
+}

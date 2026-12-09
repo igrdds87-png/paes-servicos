@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="is-loading">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PAES Serviços — Gestão de Facilities &amp; Terceirização Operacional | Macapá — AP</title>
+  <meta
+    name="description"
+    content="PAES Serviços: terceirização de mão de obra e gestão de facilities em Macapá/AP. Equipes treinadas, operação enxuta e continuidade garantida para empresas, condomínios, clínicas e instituições."
+  />
+  <meta name="theme-color" content="#EEF3F9" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0F1622" media="(prefers-color-scheme: dark)" />
+
+  <!-- Typography: Plus Jakarta Sans (ExtraLight 200 to SemiBold 600) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Modular Architectural Stylesheets -->
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/sections.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       PRELOADER — Minimalist Geometric Monogram Draw (~4.8s + Curtain Wipe)
+       ====================================================================== -->
+  <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Carregando PAES Serviços">
+    <div class="preloader__inner">
+      <svg
+        class="preloader__mark"
+        viewBox="0 0 80 80"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <!-- Architectural hairline inspired by the PAES geometric P monogram -->
+        <path
+          id="preloader-stroke"
+          class="preloader__stroke"
+          d="M18 60 V26 C18 16 24 12 36 12 H46 C58 12 64 19 64 31 C64 43 58 50 46 50 H30 C23 50 18 54 18 60 Z"
+        />
+        <line
+          id="preloader-bar-line"
+          class="preloader__inner-bar"
+          x1="20"
+          y1="31"
+          x2="48"
+          y2="31"
+        />
+        <circle id="preloader-dot" class="preloader__dot" cx="24" cy="63" r="3.4" />
+      </svg>
+
+      <div class="preloader__meta">
+        <div class="preloader__track" aria-hidden="true">
+          <div class="preloader__bar" id="preloader-bar"></div>
+        </div>
+        <div class="preloader__row">
+          <span class="preloader__label">PAES · Facilities</span>
+          <span class="preloader__percent" id="preloader-percent">00%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       HEADER — Minimalist Fixed Glassmorphism
+       ====================================================================== -->
+  <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <a href="#hero" class="brand-logo" id="brand-logo" aria-label="PAES Serviços — Início">
+        <img
+          src="./assets/logo-paes.png"
+          alt="PAES Serviços"
+          class="brand-logo__img"
+          width="92"
+          height="32"
+          decoding="async"
+          onerror="this.parentElement.classList.add('is-fallback')"
+        />
+        <span class="brand-logo__fallback">PAES</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegação principal">
+        <ul class="site-nav__links">
+          <li><a class="site-nav__link" href="#servicos">Serviços</a></li>
+          <li><a class="site-nav__link" href="#metodo">Método</a></li>
+          <li><a class="site-nav__link" href="#reserva">Reserva PAES</a></li>
+        </ul>
+        <a class="btn btn-pastel" href="#proposta">Solicitar Proposta</a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Abrir menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <ul class="mobile-drawer__list">
+      <li><a href="#servicos" data-drawer-link>Serviços</a></li>
+      <li><a href="#metodo" data-drawer-link>Método</a></li>
+      <li><a href="#reserva" data-drawer-link>Reserva PAES</a></li>
+      <li><a href="#proposta" data-drawer-link>Solicitar Proposta</a></li>
+    </ul>
+    <div class="mobile-drawer__footer">
+      <span class="eyebrow">Macapá — AP</span>
+      <a
+        href="https://wa.me/5596981413331"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary"
+      >
+        Falar no WhatsApp (96) 98141-3331
+      </a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ====================================================================
+         HERO SECTION — Editorial Opening
+         ==================================================================== -->
+    <section class="hero" id="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="eyebrow hero-stagger">Gestão de Facilities &amp; Terceirização Operacional</span>
+
+          <h1 class="display-title hero__title hero-stagger">
+            A parceria que simplifica e impulsiona.
+          </h1>
+
+          <p class="lead-text hero__subtitle hero-stagger">
+            Assumimos a operação, o treinamento e a gestão de equipes para que sua empresa foque
+            exclusivamente no que faz de melhor.
+          </p>
+
+          <div class="hero__actions hero-stagger">
+            <a href="#proposta" class="btn btn-primary">
+              <span>Solicitar Orçamento</span>
+              <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+
+            <a href="#servicos" class="btn-link">
+              <span>Conhecer áreas de atuação</span>
+              <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero__meta-strip hero-stagger">
+            <div class="hero__meta-item">
+              <span class="hero__meta-label">Atuação</span>
+              <span class="hero__meta-value">Macapá — AP · B2B</span>
+            </div>
+            <div class="hero__meta-item">
+              <span class="hero__meta-label">Escopo</span>
+              <span class="hero__meta-value">8 Frentes Operacionais</span>
+            </div>
+            <div class="hero__meta-item">
+              <span class="hero__meta-label">Continuidade</span>
+              <span class="hero__meta-value">Programa Reserva PAES</span>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero__media hero-media-reveal">
+          <img
+            src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85"
+            alt="Ambiente corporativo contemporâneo com arquitetura limpa e iluminada"
+            class="hero__image"
+            loading="eager"
+            decoding="async"
+          />
+          <figcaption class="hero__caption">Controle Operacional · Padrão Corporativo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         A TESE OPERACIONAL — Por que terceirizar com a PAES
+         ==================================================================== -->
+    <section class="thesis" id="metodo">
+      <div class="container">
+        <div class="thesis__header">
+          <div class="reveal-clip">
+            <span class="eyebrow">A Tese Operacional</span>
+            <h2 class="section-title" style="margin-top: 1rem;">
+              Precisão operacional para eliminar fricções do seu dia a dia.
+            </h2>
+          </div>
+          <p class="lead-text reveal-clip">
+            Mais do que alocar profissionais, estruturamos rotinas auditáveis, gestão próxima e
+            reposição ágil para garantir ambientes impecáveis com previsibilidade de custos.
+          </p>
+        </div>
+
+        <div class="thesis__grid">
+          <article class="pillar-card reveal-clip">
+            <span class="mono-index">01</span>
+            <h3 class="pillar-card__title">Equipes Treinadas</h3>
+            <p class="pillar-card__desc">
+              Técnicas padronizadas que elevam a produtividade e eliminam retrabalho.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal-clip">
+            <span class="mono-index">02</span>
+            <h3 class="pillar-card__title">Operação Enxuta e Eficiente</h3>
+            <p class="pillar-card__desc">
+              Planejamento inteligente para manter ambientes impecáveis sem desperdício.
+            </p>
+          </article>
+
+          <article class="pillar-card reveal-clip">
+            <span class="mono-index">03</span>
+            <h3 class="pillar-card__title">Continuidade Garantida</h3>
+            <p class="pillar-card__desc">
+              Banco de talentos ativo (Programa Reserva PAES) que agiliza reposições e novas demandas.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VITRINE HORIZONTAL "STORY" — As 8 Áreas de Atuação
+         ==================================================================== -->
+    <section class="stories" id="servicos" aria-label="As 8 áreas de atuação da PAES Serviços">
+      <div class="stories__stage">
+        <div class="container stories__top">
+          <!-- 8-Segment Editorial Story Progress Bar -->
+          <div class="story-progress" id="story-progress" role="tablist" aria-label="Progresso das áreas de atuação">
+            <button type="button" class="story-progress__seg is-active" data-story-jump="0" aria-label="01 — Serviços Gerais"><span class="story-progress__fill"></span></button>
+            <button type="button" class="story-progress__seg" data-story-jump="1" aria-label="02 — Portaria"><span class="story-progress__fill"></span></button>
+            <button type="button" class="story-progress__seg" data-story-jump="2" aria-label="03 — Zeladoria"><span class="story-progress__fill"></span></button>
+            <button type="button" class="story-progress__seg" data-story-jump="3" aria-label="04 — Copeiragem"><span class="story-progress__fill"></span></button>
+            <button type="button" class="story-progress__seg" data-story-jump="4" aria-label="05 — Recepção"><span class="story-progress__fill"></span></button>
+            <button type="button" class="story-progress__seg" data-story-jump="5" aria-label="06 — Apoio Administrativo"><span class="story-progress__fill"></span></button>
+            <button type="button" class="story-progress__seg" data-story-jump="6" aria-label="07 — Jardinagem"><span class="story-progress__fill"></span></button>
+            <button type="button" class="story-progress__seg" data-story-jump="7" aria-label="08 — Motorista"><span class="story-progress__fill"></span></button>
+          </div>
+
+          <div class="stories__hud">
+            <span class="eyebrow">Áreas de Atuação</span>
+
+            <div class="stories__counter" aria-live="polite">
+              <span id="story-current">01</span>
+              <span class="stories__counter-divider" aria-hidden="true"></span>
+              <span>08</span>
+            </div>
+
+            <div class="stories__controls">
+              <button type="button" class="story-nav-btn" id="story-prev" aria-label="Serviço anterior">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button type="button" class="story-nav-btn" id="story-next" aria-label="Próximo serviço">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stories__viewport" id="stories-viewport">
+          <div class="stories__track" id="stories-track">
+            <!-- 01 — Serviços Gerais -->
+            <article class="story-slide" data-service="Serviços Gerais">
+              <div class="story-slide__inner">
+                <div class="story-slide__media">
+                  <img
+                    class="story-slide__img"
+                    src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=85"
+                    alt="Ambiente corporativo minimalista limpo e organizado"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="story-slide__body">
+                  <span class="story-slide__num">01</span>
+                  <h2 class="story-slide__title">Serviços Gerais</h2>
+                  <p class="story-slide__desc">
+                    Limpeza técnica, conservação e organização contínua de ambientes corporativos e comerciais.
+                  </p>
+                  <button type="button" class="btn-link story-slide__action" data-select-service="Serviços Gerais">
+                    <span>Incluir na proposta</span>
+                    <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 02 — Portaria -->
+            <article class="story-slide" data-service="Portaria">
+              <div class="story-slide__inner">
+                <div class="story-slide__media">
+                  <img
+                    class="story-slide__img"
+                    src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85"
+                    alt="Fachada corporativa moderna com controle de acesso"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="story-slide__body">
+                  <span class="story-slide__num">02</span>
+                  <h2 class="story-slide__title">Portaria</h2>
+                  <p class="story-slide__desc">
+                    Controle de acesso rigoroso, segurança preventiva e atendimento cordial na entrada do seu patrimônio.
+                  </p>
+                  <button type="button" class="btn-link story-slide__action" data-select-service="Portaria">
+                    <span>Incluir na proposta</span>
+                    <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 03 — Zeladoria -->
+            <article class="story-slide" data-service="Zeladoria">
+              <div class="story-slide__inner">
+                <div class="story-slide__media">
+                  <img
+                    class="story-slide__img"
+                    src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1400&q=85"
+                    alt="Arquitetura condominial preservada com linhas contemporâneas"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="story-slide__body">
+                  <span class="story-slide__num">03</span>
+                  <h2 class="story-slide__title">Zeladoria</h2>
+                  <p class="story-slide__desc">
+                    Cuidado diário das instalações, prevenção de falhas estruturais e preservação do imóvel.
+                  </p>
+                  <button type="button" class="btn-link story-slide__action" data-select-service="Zeladoria">
+                    <span>Incluir na proposta</span>
+                    <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 04 — Copeiragem -->
+            <article class="story-slide" data-service="Copeiragem">
+              <div class="story-slide__inner">
+                <div class="story-slide__media">
+                  <img
+                    class="story-slide__img"
+                    src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=85"
+                    alt="Serviço de copa executiva e café corporativo minimalista"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="story-slide__body">
+                  <span class="story-slide__num">04</span>
+                  <h2 class="story-slide__title">Copeiragem</h2>
+                  <p class="story-slide__desc">
+                    Preparo, organização de copas e suporte impecável para equipes, visitantes e reuniões executivas.
+                  </p>
+                  <button type="button" class="btn-link story-slide__action" data-select-service="Copeiragem">
+                    <span>Incluir na proposta</span>
+                    <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 05 — Recepção -->
+            <article class="story-slide" data-service="Recepção">
+              <div class="story-slide__inner">
+                <div class="story-slide__media">
+                  <img
+                    class="story-slide__img"
+                    src="https://images.unsplash.com/photo-1582653291997-079a1c04e5a1?auto=format&fit=crop&w=1400&q=85"
+                    alt="Recepção corporativa ampla com iluminação natural"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="story-slide__body">
+                  <span class="story-slide__num">05</span>
+                  <h2 class="story-slide__title">Recepção</h2>
+                  <p class="story-slide__desc">
+                    Primeiro contato eficiente, acolhedor e alinhado à imagem institucional da sua empresa.
+                  </p>
+                  <button type="button" class="btn-link story-slide__action" data-select-service="Recepção">
+                    <span>Incluir na proposta</span>
+                    <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 06 — Apoio Administrativo -->
+            <article class="story-slide" data-service="Apoio Administrativo">
+              <div class="story-slide__inner">
+                <div class="story-slide__media">
+                  <img
+                    class="story-slide__img"
+                    src="https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=1400&q=85"
+                    alt="Estação de trabalho organizada para rotinas administrativas"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="story-slide__body">
+                  <span class="story-slide__num">06</span>
+                  <h2 class="story-slide__title">Apoio Administrativo</h2>
+                  <p class="story-slide__desc">
+                    Suporte organizado para rotinas de escritório, documentos e fluxos internos.
+                  </p>
+                  <button type="button" class="btn-link story-slide__action" data-select-service="Apoio Administrativo">
+                    <span>Incluir na proposta</span>
+                    <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 07 — Jardinagem -->
+            <article class="story-slide" data-service="Jardinagem">
+              <div class="story-slide__inner">
+                <div class="story-slide__media">
+                  <img
+                    class="story-slide__img"
+                    src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1400&q=85"
+                    alt="Paisagismo arquitetônico conservado em área externa"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="story-slide__body">
+                  <span class="story-slide__num">07</span>
+                  <h2 class="story-slide__title">Jardinagem</h2>
+                  <p class="story-slide__desc">
+                    Manutenção e conservação de áreas verdes para ambientes externos saudáveis e valorizados.
+                  </p>
+                  <button type="button" class="btn-link story-slide__action" data-select-service="Jardinagem">
+                    <span>Incluir na proposta</span>
+                    <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 08 — Motorista -->
+            <article class="story-slide" data-service="Motorista">
+              <div class="story-slide__inner">
+                <div class="story-slide__media">
+                  <img
+                    class="story-slide__img"
+                    src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1400&q=85"
+                    alt="Veículo executivo discreto para deslocamentos corporativos"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="story-slide__body">
+                  <span class="story-slide__num">08</span>
+                  <h2 class="story-slide__title">Motorista</h2>
+                  <p class="story-slide__desc">
+                    Condução segura, pontual e discreta para deslocamentos corporativos e apoio logístico.
+                  </p>
+                  <button type="button" class="btn-link story-slide__action" data-select-service="Motorista">
+                    <span>Incluir na proposta</span>
+                    <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="container stories__hint">
+          <span id="story-hint-text">Role para avançar pelos serviços</span>
+          <span id="story-active-label">01 — Serviços Gerais</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SEGMENTOS ATENDIDOS — Prova de Escopo B2B
+         ==================================================================== -->
+    <section class="segments" aria-label="Segmentos atendidos">
+      <div class="container segments__inner">
+        <span class="eyebrow reveal-clip">Segmentos Atendidos</span>
+        <ul class="segments__list reveal-clip">
+          <li class="segments__item">
+            <span>Condomínios Residenciais e Comerciais</span>
+            <span class="segments__dot" aria-hidden="true"></span>
+          </li>
+          <li class="segments__item">
+            <span>Clínicas e Hospitais</span>
+            <span class="segments__dot" aria-hidden="true"></span>
+          </li>
+          <li class="segments__item">
+            <span>Escritórios Corporativos</span>
+            <span class="segments__dot" aria-hidden="true"></span>
+          </li>
+          <li class="segments__item">
+            <span>Empresas e Comércio</span>
+            <span class="segments__dot" aria-hidden="true"></span>
+          </li>
+          <li class="segments__item">
+            <span>Instituições de Ensino</span>
+            <span class="segments__dot" aria-hidden="true"></span>
+          </li>
+          <li class="segments__item">
+            <span>Órgãos Públicos</span>
+            <span class="segments__dot" aria-hidden="true"></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         QUALIFICADOR RÁPIDO DE PROPOSTA — Conversão Direta para WhatsApp
+         ==================================================================== -->
+    <section class="qualifier" id="proposta">
+      <div class="container qualifier__layout">
+        <div class="qualifier__intro reveal-clip">
+          <span class="eyebrow">Solicitar Proposta</span>
+          <h2 class="section-title">Monte sua demanda em segundos.</h2>
+          <p class="lead-text">
+            Selecione as frentes operacionais e o perfil do seu espaço. Enviamos sua solicitação
+            estruturada diretamente para nossa equipe comercial em Macapá.
+          </p>
+
+          <div class="qualifier__direct">
+            <span class="qualifier__direct-label">Atendimento direto</span>
+            <a
+              href="https://wa.me/5596981413331?text=Ol%C3%A1%2C%20equipe%20PAES%20Servi%C3%A7os!%20Gostaria%20de%20conversar%20sobre%20uma%20proposta%20de%20terceiriza%C3%A7%C3%A3o."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="qualifier__direct-link"
+            >
+              <span>WhatsApp (96) 98141-3331</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="qualifier__panel reveal-clip">
+          <!-- Step 1: Services (Multi-select) -->
+          <div class="qualifier__group">
+            <div class="qualifier__group-head">
+              <h3 class="qualifier__group-title">01. Quais serviços precisa?</h3>
+              <span class="qualifier__group-hint">Múltipla escolha</span>
+            </div>
+            <div class="chip-grid" id="service-chips" role="group" aria-label="Serviços desejados">
+              <button type="button" class="chip" data-service-chip="Serviços Gerais" aria-pressed="false">Serviços Gerais</button>
+              <button type="button" class="chip" data-service-chip="Portaria" aria-pressed="false">Portaria</button>
+              <button type="button" class="chip" data-service-chip="Zeladoria" aria-pressed="false">Zeladoria</button>
+              <button type="button" class="chip" data-service-chip="Copeiragem" aria-pressed="false">Copeiragem</button>
+              <button type="button" class="chip" data-service-chip="Recepção" aria-pressed="false">Recepção</button>
+              <button type="button" class="chip" data-service-chip="Apoio Administrativo" aria-pressed="false">Apoio Administrativo</button>
+              <button type="button" class="chip" data-service-chip="Jardinagem" aria-pressed="false">Jardinagem</button>
+              <button type="button" class="chip" data-service-chip="Motorista" aria-pressed="false">Motorista</button>
+            </div>
+          </div>
+
+          <!-- Step 2: Location Type (Single-select) -->
+          <div class="qualifier__group">
+            <div class="qualifier__group-head">
+              <h3 class="qualifier__group-title">02. Tipo de local</h3>
+              <span class="qualifier__group-hint">Escolha uma opção</span>
+            </div>
+            <div class="chip-grid" id="location-chips" role="group" aria-label="Tipo de local">
+              <button type="button" class="chip" data-location-chip="Condomínio" aria-pressed="false">Condomínio</button>
+              <button type="button" class="chip" data-location-chip="Empresa / Escritório" aria-pressed="false">Empresa / Escritório</button>
+              <button type="button" class="chip" data-location-chip="Clínica" aria-pressed="false">Clínica</button>
+              <button type="button" class="chip" data-location-chip="Comércio" aria-pressed="false">Comércio</button>
+              <button type="button" class="chip" data-location-chip="Outro" aria-pressed="false">Outro</button>
+            </div>
+          </div>
+
+          <!-- Live Request Summary -->
+          <div class="qualifier__summary" id="qualifier-summary" aria-live="polite">
+            Selecione os serviços e o tipo de local acima para gerar sua mensagem personalizada no WhatsApp.
+          </div>
+
+          <div class="qualifier__footer">
+            <a
+              id="whatsapp-submit"
+              href="https://wa.me/5596981413331?text=Ol%C3%A1%2C%20equipe%20PAES%20Servi%C3%A7os!%20Gostaria%20de%20solicitar%20uma%20proposta%20comercial."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              <span>Enviar Solicitação no WhatsApp</span>
+              <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <span class="qualifier__note">Resposta comercial ágil · Sem compromisso</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PROGRAMA RESERVA PAES — Banco de Talentos (Separado do Fluxo B2B)
+         ==================================================================== -->
+    <section class="reserva" id="reserva">
+      <div class="container reserva__card">
+        <div class="reserva__content reveal-clip">
+          <span class="eyebrow">Carreiras &amp; Talentos</span>
+          <h2 class="section-title">Programa Reserva PAES — Banco de Talentos</h2>
+          <p class="lead-text">
+            Um canal exclusivo para profissionais que desejam integrar nossas futuras operações em
+            Macapá. Mantemos nosso banco ativo para conectar perfis qualificados às novas demandas
+            com agilidade e transparência.
+          </p>
+          <a
+            href="https://docs.google.com/forms/d/e/1FAIpQLSdvdKR2RhzfklSNW4EJvwfwRqFTNkAHht17AsOYgX3hYb3URQ/viewform?pli=1"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+          >
+            <span>Cadastrar no Programa Reserva PAES</span>
+            <svg class="arrow-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 12L12 4M6 4h6v6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+
+        <ul class="reserva__values reveal-clip" aria-label="Valores do Programa Reserva PAES">
+          <li class="reserva__value">
+            <span class="mono-index">01</span>
+            <h3 class="reserva__value-title">Diversidade de áreas</h3>
+            <p class="reserva__value-sub">Oportunidades nas 8 frentes de atuação operacional e administrativa.</p>
+          </li>
+          <li class="reserva__value">
+            <span class="mono-index">02</span>
+            <h3 class="reserva__value-title">Prioridade em vagas</h3>
+            <p class="reserva__value-sub">Candidatos cadastrados são consultados primeiro em novas contratações.</p>
+          </li>
+          <li class="reserva__value">
+            <span class="mono-index">03</span>
+            <h3 class="reserva__value-title">Crescimento profissional</h3>
+            <p class="reserva__value-sub">Treinamento contínuo, padronização técnica e desenvolvimento de carreira.</p>
+          </li>
+          <li class="reserva__value">
+            <span class="mono-index">04</span>
+            <h3 class="reserva__value-title">Confiança e respeito</h3>
+            <p class="reserva__value-sub">Relações claras, acompanhamento humano e valorização de cada equipe.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       ENCERRAMENTO LIMPO — Minimal Architectural Closing Line
+       ====================================================================== -->
+  <footer class="site-closing">
+    <div class="container site-closing__inner">
+      <span class="site-closing__brand">PAES Serviços</span>
+
+      <div class="site-closing__links">
+        <a
+          href="https://www.instagram.com/paes.servicos"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram
+        </a>
+        <a
+          href="https://wa.me/5596981413331"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp (96) 98141-3331
+        </a>
+        <span>Macapá — AP</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Motion Libraries: Lenis + GSAP 3 + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+
+  <!-- Modular App Scripts -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
