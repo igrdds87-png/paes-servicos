@@ -7,7 +7,6 @@
   <title>PAES Serviços — Gestão de Facilities & Terceirização Operacional | Macapá — AP</title>
   <meta name="description" content="Soluções em terceirização de serviços e gestão de facilities em Macapá — AP. Limpeza, portaria, zeladoria, recepção e apoio operacional." />
 
-  <!-- Tipografia fina e geométrica -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
@@ -29,16 +28,15 @@
       --accent-contrast: #F4F7FB;
       --border: rgba(22, 38, 76, 0.10);
       --border-strong: rgba(22, 38, 76, 0.22);
-      --header-bg: rgba(244, 247, 251, 0.78);
-      --img-tint: rgba(94, 127, 168, 0.12);
+      --header-bg: rgba(244, 247, 251, 0.82);
+      --img-tint: rgba(94, 127, 168, 0.10);
       --chip-active-bg: #16264C;
       --chip-active-text: #F4F7FB;
       --radius-sm: 6px;
-      --radius-md: 14px;
       --radius-pill: 999px;
-      --container: 1320px;
-      --gutter: clamp(20px, 4vw, 56px);
-      --header-h: 72px;
+      --container: 1280px;
+      --gutter: clamp(18px, 4vw, 52px);
+      --header-h: 68px;
       --ease-heavy: cubic-bezier(0.76, 0, 0.24, 1);
     }
 
@@ -56,8 +54,8 @@
         --accent-contrast: #0B111B;
         --border: rgba(154, 180, 214, 0.12);
         --border-strong: rgba(154, 180, 214, 0.26);
-        --header-bg: rgba(11, 17, 27, 0.78);
-        --img-tint: rgba(11, 17, 27, 0.26);
+        --header-bg: rgba(11, 17, 27, 0.82);
+        --img-tint: rgba(11, 17, 27, 0.24);
         --chip-active-bg: #8FAFD8;
         --chip-active-text: #0B111B;
       }
@@ -88,9 +86,8 @@
       color: var(--text);
       overflow-x: clip;
       max-width: 100%;
-      line-height: 1.55;
+      line-height: 1.5;
       font-weight: 300;
-      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
     body.is-locked {
@@ -127,8 +124,8 @@
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
-      font-size: 11px;
+      gap: 10px;
+      font-size: 10.5px;
       font-weight: 500;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -137,12 +134,13 @@
 
     .eyebrow::before {
       content: "";
-      width: 24px;
+      width: 20px;
       height: 1px;
       background: var(--border-strong);
+      flex-shrink: 0;
     }
 
-    /* Tratamento inteligente da logo nos dois temas (elimina fundo branco) */
+    /* Elimina fundo branco da logo nos dois temas */
     .brand-logo-img {
       object-fit: contain;
       mix-blend-mode: multiply;
@@ -158,7 +156,7 @@
     }
 
     /* =========================================================
-       3. PRELOADER CINEMATOGRÁFICO (LOGO -> TOPO -> CORTINA)
+       3. PRELOADER CINEMATOGRÁFICO (ZERO PISCADA)
     ========================================================= */
     #preloader {
       position: fixed;
@@ -172,6 +170,7 @@
     #preloader-curtain {
       position: absolute;
       inset: 0;
+      z-index: 1;
       background-color: var(--bg);
       will-change: transform;
     }
@@ -184,15 +183,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      pointer-events: none;
     }
 
     #preloader-logo {
-      width: clamp(135px, 16vw, 195px);
+      width: clamp(130px, 15vw, 185px);
       height: auto;
       opacity: 0;
       clip-path: inset(0 100% 0 0);
-      filter: blur(7px);
+      filter: blur(6px);
       transform: scale(0.94);
       transform-origin: center center;
       will-change: transform, opacity, filter, clip-path;
@@ -230,22 +229,21 @@
     }
 
     #header-logo {
-      height: 28px;
+      height: 26px;
       width: auto;
-      opacity: 0; /* Fica invisível até a logo do preloader pousar aqui */
+      opacity: 0;
     }
 
     .header-nav {
       display: flex;
       align-items: center;
-      gap: 32px;
+      gap: 30px;
     }
 
     .header-nav a {
       font-size: 13px;
       font-weight: 400;
       color: var(--text-muted);
-      letter-spacing: 0.01em;
       transition: color 0.25s ease;
     }
 
@@ -257,47 +255,46 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 10px 20px;
+      padding: 9px 18px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-strong);
       background: var(--surface);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 400;
       color: var(--text);
-      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .header-cta:hover {
       background: var(--surface-hover);
       border-color: var(--accent);
-      transform: translateY(-1px);
     }
 
     .menu-toggle {
       display: none;
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       align-items: center;
       justify-content: center;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border);
     }
 
     .menu-toggle span {
-      width: 18px;
-      height: 1.5px;
+      width: 16px;
+      height: 1.4px;
       background: var(--text);
       transition: transform 0.3s ease, opacity 0.3s ease;
     }
 
     .menu-toggle.is-open span:first-child {
-      transform: translateY(3.75px) rotate(45deg);
+      transform: translateY(3.2px) rotate(45deg);
     }
 
     .menu-toggle.is-open span:last-child {
-      transform: translateY(-3.75px) rotate(-45deg);
+      transform: translateY(-3.2px) rotate(-45deg);
     }
 
     /* Drawer Mobile */
@@ -310,10 +307,10 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 36px var(--gutter) 40px;
+      padding: 28px var(--gutter) 36px;
       opacity: 0;
       pointer-events: none;
-      transform: translateY(-12px);
+      transform: translateY(-10px);
       transition: opacity 0.35s var(--ease-heavy), transform 0.35s var(--ease-heavy);
     }
 
@@ -326,32 +323,32 @@
     .mobile-drawer-links {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 18px;
     }
 
     .mobile-drawer-links a {
-      font-size: 28px;
+      font-size: 24px;
       font-weight: 200;
       letter-spacing: -0.02em;
-      padding-bottom: 16px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
 
     .mobile-drawer-footer {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       font-size: 13px;
       color: var(--text-muted);
     }
 
     /* =========================================================
-       5. HERO SECTION (LIMPA, SEM BOTÕES DE ORÇAMENTO)
+       5. HERO SECTION (PROPORCIONAL NO PC E NO CELULAR)
     ========================================================= */
     .hero {
-      min-height: 100dvh;
-      padding-top: calc(var(--header-h) + clamp(32px, 6vh, 72px));
-      padding-bottom: clamp(32px, 5vh, 56px);
+      min-height: 100svh;
+      padding-top: calc(var(--header-h) + clamp(24px, 4vh, 52px));
+      padding-bottom: clamp(24px, 4vh, 44px);
       display: flex;
       align-items: center;
     }
@@ -359,7 +356,7 @@
     .hero-grid {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
-      gap: clamp(32px, 5vw, 72px);
+      gap: clamp(28px, 4.5vw, 64px);
       align-items: center;
     }
 
@@ -370,8 +367,8 @@
     }
 
     .hero-title {
-      margin-top: 22px;
-      font-size: clamp(2.4rem, 5.2vw, 4.6rem);
+      margin-top: 18px;
+      font-size: clamp(2.1rem, 4.6vw, 4.2rem);
       font-weight: 200;
       line-height: 1.04;
       letter-spacing: -0.035em;
@@ -381,7 +378,7 @@
     .line-mask {
       display: block;
       overflow: hidden;
-      padding-bottom: 0.06em;
+      padding-bottom: 0.05em;
     }
 
     .line-inner {
@@ -390,26 +387,25 @@
     }
 
     .hero-subtitle {
-      margin-top: 24px;
-      max-width: 480px;
-      font-size: clamp(1rem, 1.25vw, 1.125rem);
+      margin-top: 18px;
+      max-width: 460px;
+      font-size: clamp(0.95rem, 1.15vw, 1.06rem);
       font-weight: 300;
       color: var(--text-muted);
-      line-height: 1.65;
+      line-height: 1.6;
     }
 
-    /* Indicador minimalista "Role para baixo" */
     .scroll-cue {
-      margin-top: 38px;
+      margin-top: 28px;
       display: inline-flex;
       align-items: center;
-      gap: 14px;
-      font-size: 12px;
+      gap: 12px;
+      font-size: 11px;
       font-weight: 400;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--text-muted);
-      padding: 10px 0;
+      padding: 6px 0;
       transition: color 0.25s ease;
     }
 
@@ -420,7 +416,7 @@
     .scroll-cue-track {
       position: relative;
       width: 1px;
-      height: 36px;
+      height: 28px;
       background: var(--border-strong);
       overflow: hidden;
     }
@@ -442,40 +438,38 @@
       100% { transform: translateY(200%); }
     }
 
-    /* Apenas 2 itens na base da Hero */
     .hero-meta {
-      margin-top: clamp(32px, 5vh, 56px);
-      padding-top: 24px;
+      margin-top: clamp(24px, 4vh, 42px);
+      padding-top: 20px;
       border-top: 1px solid var(--border);
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      gap: 20px;
     }
 
     .meta-label {
       display: block;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 500;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--text-subtle);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .meta-value {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 400;
       color: var(--text);
     }
 
-    /* Imagem Arquitetônica da Hero */
     .hero-visual {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 4.6;
-      max-height: 76dvh;
+      aspect-ratio: 4 / 4.2;
+      max-height: 70svh;
       border-radius: var(--radius-sm);
       overflow: hidden;
       background: var(--surface);
@@ -499,16 +493,16 @@
 
     .hero-caption {
       position: absolute;
-      left: 16px;
-      bottom: 16px;
+      left: 14px;
+      bottom: 14px;
       z-index: 2;
-      padding: 8px 14px;
+      padding: 7px 12px;
       background: var(--header-bg);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-weight: 500;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -519,102 +513,107 @@
        6. A TESE OPERACIONAL (MÉTODO)
     ========================================================= */
     .section {
-      padding: clamp(72px, 11vh, 132px) 0;
+      padding: clamp(56px, 9vh, 112px) 0;
       border-top: 1px solid var(--border);
     }
 
     .section-head {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: clamp(24px, 4vw, 64px);
+      gap: clamp(20px, 4vw, 56px);
       align-items: end;
-      margin-bottom: clamp(40px, 6vh, 72px);
+      margin-bottom: clamp(32px, 5vh, 56px);
     }
 
     .section-title {
-      margin-top: 18px;
-      font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+      margin-top: 14px;
+      font-size: clamp(1.75rem, 3.2vw, 2.9rem);
       font-weight: 200;
       line-height: 1.1;
       letter-spacing: -0.03em;
     }
 
     .section-desc {
-      font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+      font-size: clamp(0.94rem, 1.1vw, 1.04rem);
       color: var(--text-muted);
-      max-width: 480px;
+      max-width: 460px;
       justify-self: end;
     }
 
     .pillars-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      gap: 18px;
     }
 
     .pillar-card {
-      padding: clamp(26px, 3vw, 40px);
+      padding: clamp(22px, 2.6vw, 34px);
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
       transition: border-color 0.3s ease, transform 0.3s ease;
     }
 
     .pillar-card:hover {
       border-color: var(--border-strong);
-      transform: translateY(-3px);
+      transform: translateY(-2px);
     }
 
     .pillar-num {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
       letter-spacing: 0.16em;
       color: var(--accent);
     }
 
     .pillar-card h3 {
-      font-size: 21px;
+      font-size: 19px;
       font-weight: 300;
       letter-spacing: -0.02em;
     }
 
     .pillar-card p {
-      font-size: 14.5px;
+      font-size: 14px;
       color: var(--text-muted);
-      line-height: 1.65;
+      line-height: 1.6;
     }
 
     /* =========================================================
-       7. STORY HORIZONTAL — 8 ÁREAS DE ATUAÇÃO
+       7. STORY HORIZONTAL — 8 ÁREAS (PC E MOBILE SINCRONIZADOS)
     ========================================================= */
     .stories-section {
       position: relative;
       border-top: 1px solid var(--border);
       background: var(--bg-elevated);
-      overflow: hidden;
     }
 
     .stories-viewport {
-      min-height: 100dvh;
+      height: 100svh;
+      max-height: 100svh;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      padding: calc(var(--header-h) + 24px) 0 36px;
+      justify-content: space-between;
+      padding: calc(var(--header-h) + 18px) 0 22px;
+    }
+
+    .stories-head-wrap {
+      flex-shrink: 0;
     }
 
     .stories-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 18px;
+      gap: 16px;
+      margin-bottom: 12px;
     }
 
     .stories-counter {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 400;
       letter-spacing: 0.12em;
       color: var(--text-muted);
@@ -626,12 +625,10 @@
       font-weight: 500;
     }
 
-    /* Barrinhas finas estilo Story */
     .story-bars {
       display: grid;
       grid-template-columns: repeat(8, 1fr);
-      gap: 8px;
-      margin-bottom: 28px;
+      gap: 6px;
     }
 
     .story-bar {
@@ -648,7 +645,7 @@
       background: var(--text);
       transform: scaleX(0);
       transform-origin: left center;
-      transition: transform 0.35s ease;
+      transition: transform 0.25s ease;
     }
 
     .story-bar.is-done .story-bar-fill,
@@ -657,31 +654,37 @@
     }
 
     .stories-track-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
       width: 100%;
       overflow: hidden;
     }
 
     .stories-track {
       display: flex;
-      gap: 28px;
+      align-items: stretch;
+      gap: 24px;
       padding-left: var(--gutter);
       padding-right: var(--gutter);
       will-change: transform;
     }
 
     .service-slide {
-      flex: 0 0 min(78vw, 960px);
+      flex: 0 0 clamp(620px, 64vw, 840px);
+      height: clamp(320px, 56svh, 460px);
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.12fr 0.88fr;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       overflow: hidden;
-      min-height: min(62dvh, 520px);
     }
 
     .service-media {
       position: relative;
+      height: 100%;
       background: var(--surface);
       overflow: hidden;
     }
@@ -698,55 +701,51 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.8s var(--ease-heavy);
-    }
-
-    .service-slide:hover .service-media img {
-      transform: scale(1.04);
     }
 
     .service-body {
-      padding: clamp(26px, 3.5vw, 48px);
+      padding: clamp(22px, 2.8vw, 38px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 24px;
+      gap: 16px;
     }
 
     .service-num {
-      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      font-size: clamp(2rem, 3.2vw, 3rem);
       font-weight: 200;
       line-height: 1;
       letter-spacing: -0.04em;
       color: var(--accent);
-      opacity: 0.7;
+      opacity: 0.72;
     }
 
     .service-info h3 {
-      margin-top: 16px;
-      font-size: clamp(1.5rem, 2.4vw, 2.15rem);
+      margin-top: 12px;
+      font-size: clamp(1.35rem, 2vw, 1.85rem);
       font-weight: 300;
       letter-spacing: -0.025em;
+      line-height: 1.15;
     }
 
     .service-info p {
-      margin-top: 14px;
-      font-size: 15px;
+      margin-top: 10px;
+      font-size: 14px;
       color: var(--text-muted);
-      line-height: 1.65;
+      line-height: 1.58;
     }
 
     .include-btn {
       align-self: flex-start;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 12px 20px;
-      min-height: 44px;
+      gap: 8px;
+      padding: 10px 18px;
+      min-height: 40px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-strong);
       background: transparent;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 400;
       color: var(--text);
       transition: all 0.25s ease;
@@ -764,38 +763,36 @@
     }
 
     .stories-hint {
-      margin-top: 22px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12px;
+      font-size: 11px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-subtle);
     }
 
-    .hint-mobile { display: none; }
-
     /* =========================================================
        8. SEGMENTOS ATENDIDOS
     ========================================================= */
     .segments-strip {
-      padding: 44px 0;
+      padding: 40px 0;
       border-top: 1px solid var(--border);
     }
 
     .segments-inner {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 16px;
     }
 
     .segments-list {
       list-style: none;
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 28px;
-      font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+      gap: 10px 26px;
+      font-size: clamp(0.92rem, 1.25vw, 1.1rem);
       font-weight: 300;
       color: var(--text);
     }
@@ -803,7 +800,7 @@
     .segments-list li {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .segments-list li::before {
@@ -820,13 +817,13 @@
     .proposal-grid {
       display: grid;
       grid-template-columns: 0.9fr 1.1fr;
-      gap: clamp(32px, 5vw, 72px);
+      gap: clamp(28px, 5vw, 64px);
       align-items: start;
     }
 
     .direct-wa-box {
-      margin-top: 32px;
-      padding-top: 24px;
+      margin-top: 28px;
+      padding-top: 20px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -834,7 +831,7 @@
     }
 
     .direct-wa-box a {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 400;
       color: var(--text);
       display: inline-flex;
@@ -848,13 +845,13 @@
     }
 
     .builder-card {
-      padding: clamp(24px, 3.5vw, 44px);
+      padding: clamp(22px, 3vw, 40px);
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 24px;
     }
 
     .builder-group-head {
@@ -862,33 +859,33 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .builder-group-head h3 {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 500;
       color: var(--text);
     }
 
     .builder-group-head span {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-subtle);
     }
 
     .chip-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     .chip {
-      min-height: 44px;
-      padding: 10px 18px;
+      min-height: 42px;
+      padding: 9px 16px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-strong);
       background: var(--bg);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 400;
       color: var(--text);
       transition: all 0.22s ease;
@@ -906,40 +903,38 @@
     }
 
     .builder-summary {
-      padding: 16px 18px;
+      padding: 14px 16px;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-muted);
-      line-height: 1.6;
+      line-height: 1.55;
     }
 
     .wa-submit-btn {
       width: 100%;
-      min-height: 52px;
-      padding: 14px 24px;
+      min-height: 50px;
+      padding: 13px 22px;
       border-radius: var(--radius-pill);
       background: var(--accent-strong);
       color: var(--accent-contrast);
       font-size: 14px;
       font-weight: 500;
-      letter-spacing: 0.02em;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      gap: 8px;
+      transition: opacity 0.25s ease;
     }
 
     .wa-submit-btn:hover {
       opacity: 0.9;
-      transform: translateY(-1px);
     }
 
     .builder-note {
       text-align: center;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-subtle);
     }
 
@@ -953,22 +948,22 @@
     .talents-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: clamp(32px, 5vw, 72px);
+      gap: clamp(28px, 5vw, 64px);
       align-items: start;
     }
 
     .talents-cta {
-      margin-top: 30px;
+      margin-top: 26px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      min-height: 50px;
-      padding: 14px 28px;
+      min-height: 48px;
+      padding: 13px 26px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-strong);
       background: var(--bg);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 400;
       color: var(--text);
       transition: all 0.25s ease;
@@ -987,11 +982,11 @@
     }
 
     .talents-list li {
-      padding: 20px 0;
+      padding: 18px 0;
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: 44px 1fr;
-      gap: 12px;
+      grid-template-columns: 40px 1fr;
+      gap: 10px;
       align-items: baseline;
     }
 
@@ -1000,29 +995,29 @@
     }
 
     .talents-list .t-num {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 500;
       letter-spacing: 0.14em;
       color: var(--accent);
     }
 
     .talents-list h4 {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 400;
       margin-bottom: 4px;
     }
 
     .talents-list p {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--text-muted);
     }
 
     /* =========================================================
-       11. ENCERRAMENTO LIMPO (SEM RODAPÉ GENÉRICO)
+       11. ENCERRAMENTO LIMPO
     ========================================================= */
     .closing-bar {
       border-top: 1px solid var(--border);
-      padding: 28px 0 calc(28px + env(safe-area-inset-bottom));
+      padding: 24px 0 calc(24px + env(safe-area-inset-bottom));
     }
 
     .closing-inner {
@@ -1030,8 +1025,8 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 16px 28px;
-      font-size: 13px;
+      gap: 14px 24px;
+      font-size: 12.5px;
       color: var(--text-muted);
     }
 
@@ -1045,25 +1040,23 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 16px 28px;
+      gap: 14px 24px;
     }
 
     .closing-links a:hover {
       color: var(--text);
     }
 
-    /* Toast discreto ao incluir serviço */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: calc(20px + env(safe-area-inset-bottom));
+      bottom: calc(18px + env(safe-area-inset-bottom));
       transform: translate(-50%, 24px);
       background: var(--accent-strong);
       color: var(--accent-contrast);
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: var(--radius-pill);
-      font-size: 13px;
-      font-weight: 400;
+      font-size: 12.5px;
       opacity: 0;
       pointer-events: none;
       z-index: 200;
@@ -1077,11 +1070,11 @@
     }
 
     /* =========================================================
-       12. RESPONSIVIDADE MOBILE (< 1024px) — NATIVO E FLUIDO
+       12. RESPONSIVIDADE MOBILE (< 1024px) — ESPELHANDO O PC
     ========================================================= */
     @media (max-width: 1023px) {
       :root {
-        --header-h: 64px;
+        --header-h: 58px;
       }
 
       .header-nav,
@@ -1094,43 +1087,63 @@
       }
 
       #header-logo {
-        height: 24px;
+        height: 22px;
       }
 
+      /* Hero compacta e arquitetônica como no PC */
       .hero {
-        min-height: auto;
-        padding-top: calc(var(--header-h) + 28px);
-        padding-bottom: 48px;
+        min-height: 100svh;
+        padding-top: calc(var(--header-h) + 18px);
+        padding-bottom: 24px;
+        align-items: flex-start;
       }
 
       .hero-grid {
         grid-template-columns: 1fr;
-        gap: 32px;
+        gap: 20px;
       }
 
       .hero-title {
-        font-size: clamp(2.15rem, 9vw, 3.1rem);
-        margin-top: 16px;
+        font-size: clamp(2rem, 8.6vw, 2.75rem);
+        margin-top: 12px;
       }
 
       .hero-subtitle {
-        margin-top: 16px;
-        font-size: 0.98rem;
+        margin-top: 12px;
+        font-size: 0.9rem;
+        line-height: 1.5;
       }
 
       .scroll-cue {
-        margin-top: 24px;
+        margin-top: 16px;
+        font-size: 10px;
+      }
+
+      .scroll-cue-track {
+        height: 22px;
       }
 
       .hero-meta {
-        margin-top: 24px;
-        padding-top: 20px;
+        margin-top: 14px;
+        padding-top: 14px;
         max-width: 100%;
+        gap: 16px;
+      }
+
+      .meta-value {
+        font-size: 13.5px;
       }
 
       .hero-visual {
-        aspect-ratio: 4 / 3;
-        max-height: none;
+        aspect-ratio: 16 / 10;
+        max-height: 30svh;
+      }
+
+      .hero-caption {
+        left: 10px;
+        bottom: 10px;
+        font-size: 8.5px;
+        padding: 6px 10px;
       }
 
       .section-head,
@@ -1144,80 +1157,62 @@
         justify-self: start;
       }
 
-      /* STORIES MOBILE: Carrossel nativo com touch swipe impecável */
+      /* Stories Mobile: Mesmo efeito editorial de rolagem lateral do PC */
       .stories-viewport {
-        min-height: auto;
-        padding: 64px 0 56px;
-      }
-
-      .stories-track-wrap {
-        overflow: visible;
+        padding: calc(var(--header-h) + 14px) 0 18px;
       }
 
       .stories-track {
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
         gap: 14px;
-        padding-left: var(--gutter);
-        padding-right: var(--gutter);
-      }
-
-      .stories-track::-webkit-scrollbar {
-        display: none;
       }
 
       .service-slide {
-        flex: 0 0 86vw;
-        scroll-snap-align: center;
+        flex: 0 0 84vw;
+        height: clamp(390px, 62svh, 480px);
         grid-template-columns: 1fr;
-        min-height: auto;
-      }
-
-      .service-media {
-        aspect-ratio: 16 / 10;
+        grid-template-rows: 46% 54%;
       }
 
       .service-body {
-        padding: 22px;
-        gap: 18px;
+        padding: 18px 20px;
+        gap: 10px;
       }
 
       .service-num {
-        font-size: 2rem;
+        font-size: 1.65rem;
       }
 
       .service-info h3 {
-        margin-top: 8px;
-        font-size: 1.35rem;
+        margin-top: 6px;
+        font-size: 1.25rem;
       }
 
       .service-info p {
-        margin-top: 8px;
-        font-size: 14px;
+        margin-top: 6px;
+        font-size: 13px;
+        line-height: 1.5;
       }
 
-      .hint-desktop { display: none; }
-      .hint-mobile { display: inline; }
+      .include-btn {
+        min-height: 38px;
+        padding: 8px 16px;
+        font-size: 12px;
+      }
+
+      .stories-hint {
+        font-size: 10px;
+      }
 
       .closing-inner {
         flex-direction: column;
         align-items: flex-start;
       }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .scroll-cue-track::after { animation: none; }
-    }
   </style>
 </head>
 <body class="is-locked">
 
-  <!-- =========================================================
-       PRELOADER CINEMATOGRÁFICO
-  ========================================================= -->
+  <!-- PRELOADER CINEMATOGRÁFICO -->
   <div id="preloader" aria-hidden="true">
     <div id="preloader-curtain"></div>
     <div id="preloader-stage">
@@ -1230,9 +1225,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       HEADER MINIMALISTA
-  ========================================================= -->
+  <!-- HEADER MINIMALISTA -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="#hero" class="header-brand" aria-label="PAES Serviços — Início">
@@ -1282,9 +1275,7 @@
   </div>
 
   <main>
-    <!-- =========================================================
-         HERO SECTION (LIMPA)
-    ========================================================= -->
+    <!-- HERO SECTION -->
     <section id="hero" class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
@@ -1327,9 +1318,7 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         MÉTODO / TESE OPERACIONAL
-    ========================================================= -->
+    <!-- MÉTODO / TESE OPERACIONAL -->
     <section id="metodo" class="section">
       <div class="container">
         <div class="section-head reveal-up">
@@ -1364,12 +1353,10 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         STORY HORIZONTAL — 8 ÁREAS DE ATUAÇÃO
-    ========================================================= -->
+    <!-- STORY HORIZONTAL — 8 ÁREAS DE ATUAÇÃO (PC E MOBILE) -->
     <section id="servicos" class="stories-section">
       <div class="stories-viewport" id="storiesPin">
-        <div class="container">
+        <div class="container stories-head-wrap">
           <div class="stories-topbar">
             <span class="eyebrow">Áreas de Atuação</span>
             <div class="stories-counter">
@@ -1391,7 +1378,6 @@
 
         <div class="stories-track-wrap">
           <div class="stories-track" id="storiesTrack">
-            <!-- 01 -->
             <article class="service-slide" data-service="Serviços Gerais">
               <div class="service-media">
                 <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80" alt="Serviços Gerais" loading="lazy" />
@@ -1406,7 +1392,6 @@
               </div>
             </article>
 
-            <!-- 02 -->
             <article class="service-slide" data-service="Portaria">
               <div class="service-media">
                 <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80" alt="Portaria" loading="lazy" />
@@ -1421,7 +1406,6 @@
               </div>
             </article>
 
-            <!-- 03 -->
             <article class="service-slide" data-service="Zeladoria">
               <div class="service-media">
                 <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80" alt="Zeladoria" loading="lazy" />
@@ -1436,7 +1420,6 @@
               </div>
             </article>
 
-            <!-- 04 -->
             <article class="service-slide" data-service="Copeiragem">
               <div class="service-media">
                 <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80" alt="Copeiragem" loading="lazy" />
@@ -1451,7 +1434,6 @@
               </div>
             </article>
 
-            <!-- 05 -->
             <article class="service-slide" data-service="Recepção">
               <div class="service-media">
                 <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=80" alt="Recepção" loading="lazy" />
@@ -1466,7 +1448,6 @@
               </div>
             </article>
 
-            <!-- 06 -->
             <article class="service-slide" data-service="Apoio Administrativo">
               <div class="service-media">
                 <img src="https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=1200&q=80" alt="Apoio Administrativo" loading="lazy" />
@@ -1481,7 +1462,6 @@
               </div>
             </article>
 
-            <!-- 07 -->
             <article class="service-slide" data-service="Jardinagem">
               <div class="service-media">
                 <img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1200&q=80" alt="Jardinagem" loading="lazy" />
@@ -1496,7 +1476,6 @@
               </div>
             </article>
 
-            <!-- 08 -->
             <article class="service-slide" data-service="Motorista">
               <div class="service-media">
                 <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80" alt="Motorista" loading="lazy" />
@@ -1514,16 +1493,13 @@
         </div>
 
         <div class="container stories-hint">
-          <span class="hint-desktop">Role para avançar pelos serviços →</span>
-          <span class="hint-mobile">Deslize para o lado →</span>
+          <span>Role para avançar pelos serviços →</span>
           <span id="storyActiveLabel">01 — Serviços Gerais</span>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         SEGMENTOS ATENDIDOS
-    ========================================================= -->
+    <!-- SEGMENTOS ATENDIDOS -->
     <section class="segments-strip">
       <div class="container segments-inner reveal-up">
         <span class="eyebrow">Segmentos Atendidos</span>
@@ -1538,9 +1514,7 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         QUALIFICADOR DE PROPOSTA (WHATSAPP)
-    ========================================================= -->
+    <!-- QUALIFICADOR DE PROPOSTA (WHATSAPP) -->
     <section id="proposta" class="section">
       <div class="container proposal-grid">
         <div class="reveal-up">
@@ -1608,9 +1582,7 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         PROGRAMA RESERVA PAES — BANCO DE TALENTOS
-    ========================================================= -->
+    <!-- PROGRAMA RESERVA PAES -->
     <section id="reserva-paes" class="section talents-section">
       <div class="container talents-grid">
         <div class="reveal-up">
@@ -1663,9 +1635,7 @@
     </section>
   </main>
 
-  <!-- =========================================================
-       ENCERRAMENTO LIMPO
-  ========================================================= -->
+  <!-- ENCERRAMENTO LIMPO -->
   <footer class="closing-bar">
     <div class="container closing-inner">
       <span class="closing-brand">PAES Serviços</span>
@@ -1679,13 +1649,13 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- GSAP + ScrollTrigger -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
   <script>
     (() => {
       gsap.registerPlugin(ScrollTrigger);
+      ScrollTrigger.config({ ignoreMobileResize: true });
 
       const preloader = document.getElementById('preloader');
       const preloaderCurtain = document.getElementById('preloader-curtain');
@@ -1696,34 +1666,34 @@
       const heroLines = document.querySelectorAll('.hero-title .line-inner');
       const heroFades = document.querySelectorAll('.hero-fade');
 
-      /* =========================================================
-         ESTADO INICIAL DA HERO (PARA ENTRAR APÓS A CORTINA)
-      ========================================================= */
       gsap.set(heroLines, { yPercent: 115, opacity: 0 });
-      gsap.set(heroFades, { y: 22, opacity: 0 });
-      gsap.set(heroVisual, { clipPath: 'inset(12% 0% 0% 0%)', opacity: 0 });
-      gsap.set(heroImg, { scale: 1.14 });
+      gsap.set(heroFades, { y: 20, opacity: 0 });
+      gsap.set(heroVisual, { clipPath: 'inset(10% 0% 0% 0%)', opacity: 0 });
+      gsap.set(heroImg, { scale: 1.12 });
 
       let introFinished = false;
 
-      function forceUnlock() {
+      function finishIntro() {
         if (introFinished) return;
         introFinished = true;
-        document.body.classList.remove('is-locked');
+        // Troca instantânea no mesmo frame após a cortina já ter saído: ZERO piscada
         headerLogo.style.opacity = '1';
-        if (preloader) preloader.style.display = 'none';
-        gsap.set([heroLines, heroFades, heroVisual, heroImg], { clearProps: 'all' });
+        preloader.style.display = 'none';
+        document.body.classList.remove('is-locked');
         ScrollTrigger.refresh();
       }
 
-      // Fallback de segurança caso algo falhe no 4G
-      const safetyTimer = setTimeout(forceUnlock, 6500);
+      const safetyTimer = setTimeout(() => {
+        if (!introFinished) {
+          gsap.set([heroLines, heroFades, heroVisual, heroImg], { clearProps: 'all' });
+          finishIntro();
+        }
+      }, 6500);
 
       function runPreloader() {
         const startRect = preloaderLogo.getBoundingClientRect();
         const endRect = headerLogo.getBoundingClientRect();
 
-        // Calcula o deslocamento exato do centro até o canto superior esquerdo
         const dx = (endRect.left + endRect.width / 2) - (startRect.left + startRect.width / 2);
         const dy = (endRect.top + endRect.height / 2) - (startRect.top + startRect.height / 2);
         const targetScale = endRect.width && startRect.width ? (endRect.width / startRect.width) : 0.65;
@@ -1731,84 +1701,74 @@
         const tl = gsap.timeline({
           onComplete: () => {
             clearTimeout(safetyTimer);
-            introFinished = true;
-            preloader.style.display = 'none';
-            document.body.classList.remove('is-locked');
-            ScrollTrigger.refresh();
+            finishIntro();
           }
         });
 
-        // Ato 1: Logo se formando minimalista exatamente no centro
+        // Ato 1: Logo se formando no centro
         tl.to(preloaderLogo, {
           opacity: 1,
           clipPath: 'inset(0 0% 0 0)',
           filter: 'blur(0px)',
           scale: 1,
-          duration: 0.95,
+          duration: 0.9,
           ease: 'power3.out'
         })
-        // Respiro breve
-        .to({}, { duration: 0.18 })
-        // Ato 2: Desfazendo de leve enquanto escorrega com peso até o canto superior esquerdo
+        .to({}, { duration: 0.16 })
+        // Ato 2: Desfaz sutilmente e escorrega para o canto superior esquerdo
         .to(preloaderLogo, {
           x: dx,
           y: dy,
           scale: targetScale,
-          duration: 0.95,
+          duration: 0.9,
           ease: 'expo.inOut'
         }, 'move')
         .to(preloaderLogo, {
-          opacity: 0.35,
-          filter: 'blur(4px)',
-          duration: 0.42,
+          opacity: 0.4,
+          filter: 'blur(3.5px)',
+          duration: 0.38,
           ease: 'power2.in'
         }, 'move')
-        // Ato 3: Reforma nítida já encaixada no canto superior esquerdo
+        // Ato 3: Reforma nítida na ponta esquerda superior e PERMANECE VISÍVEL acima da cortina
         .to(preloaderLogo, {
           opacity: 1,
           filter: 'blur(0px)',
-          duration: 0.45,
+          duration: 0.42,
           ease: 'power2.out'
-        }, 'move+=0.48')
-        // Passagem invisível de bastão para a logo real do header
-        .call(() => {
-          headerLogo.style.opacity = '1';
-          preloaderLogo.style.opacity = '0';
-        })
-        // Ato 4: Abertura pesada do site (cortina sobe + Hero entra em cascata)
+        }, 'move+=0.44')
+        // Ato 4: Cortina sobe por trás da logo já formada, abrindo o site pesado sem piscar
         .to(preloaderCurtain, {
           yPercent: -100,
-          duration: 0.95,
+          duration: 0.9,
           ease: 'expo.inOut'
         }, 'reveal')
         .to(heroLines, {
           yPercent: 0,
           opacity: 1,
-          duration: 1.0,
-          stagger: 0.09,
+          duration: 0.95,
+          stagger: 0.08,
           ease: 'power4.out'
-        }, 'reveal+=0.28')
+        }, 'reveal+=0.25')
         .to(heroVisual, {
           clipPath: 'inset(0% 0% 0% 0%)',
           opacity: 1,
-          duration: 1.15,
+          duration: 1.05,
           ease: 'expo.out'
-        }, 'reveal+=0.24')
+        }, 'reveal+=0.22')
         .to(heroImg, {
           scale: 1,
-          duration: 1.35,
+          duration: 1.2,
           ease: 'expo.out'
-        }, 'reveal+=0.24')
+        }, 'reveal+=0.22')
         .to(heroFades, {
           y: 0,
           opacity: 1,
-          duration: 0.85,
-          stagger: 0.08,
+          duration: 0.8,
+          stagger: 0.07,
           ease: 'power3.out'
-        }, 'reveal+=0.42');
+        }, 'reveal+=0.38');
       }
 
-      // Aguarda imagem da logo decodificar antes de medir coordenadas
       const waitLogo = preloaderLogo.complete
         ? Promise.resolve()
         : new Promise((res) => {
@@ -1824,24 +1784,24 @@
       });
 
       /* =========================================================
-         REVELAÇÕES SUAVES DE SEÇÕES NO SCROLL
+         REVELAÇÃO DAS SEÇÕES
       ========================================================= */
       document.querySelectorAll('.reveal-up').forEach((el) => {
         gsap.from(el, {
-          y: 28,
+          y: 24,
           opacity: 0,
-          duration: 0.85,
+          duration: 0.8,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: el,
-            start: 'top 86%',
+            start: 'top 88%',
             once: true
           }
         });
       });
 
       /* =========================================================
-         STORIES DAS 8 ÁREAS (DESKTOP: PIN HORIZONTAL / MOBILE: SWIPE NATIVO)
+         STORIES HORIZONTAL UNIFICADO (PC + MOBILE)
       ========================================================= */
       const storiesPin = document.getElementById('storiesPin');
       const storiesTrack = document.getElementById('storiesTrack');
@@ -1864,58 +1824,26 @@
         });
       }
 
-      const mm = gsap.matchMedia();
+      const getScrollDistance = () => {
+        return Math.max(0, storiesTrack.scrollWidth - window.innerWidth);
+      };
 
-      // DESKTOP (>= 1024px): Scroll vertical arrasta os 8 quadros horizontalmente
-      mm.add('(min-width: 1024px)', () => {
-        const getScrollDistance = () => {
-          return Math.max(0, storiesTrack.scrollWidth - window.innerWidth + 40);
-        };
-
-        const tween = gsap.to(storiesTrack, {
-          x: () => -getScrollDistance(),
-          ease: 'none',
-          scrollTrigger: {
-            trigger: storiesPin,
-            start: 'top top',
-            end: () => `+=${getScrollDistance()}`,
-            pin: true,
-            scrub: 0.75,
-            invalidateOnRefresh: true,
-            anticipatePin: 1,
-            onUpdate: (self) => {
-              const idx = Math.round(self.progress * (slides.length - 1));
-              updateStoryUI(idx);
-            }
+      gsap.to(storiesTrack, {
+        x: () => -getScrollDistance(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: storiesPin,
+          start: 'top top',
+          end: () => `+=${Math.max(getScrollDistance(), window.innerWidth * 2)}`,
+          pin: true,
+          scrub: 0.65,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
+          onUpdate: (self) => {
+            const idx = Math.round(self.progress * (slides.length - 1));
+            updateStoryUI(idx);
           }
-        });
-
-        return () => {
-          tween.kill();
-          gsap.set(storiesTrack, { clearProps: 'transform' });
-        };
-      });
-
-      // MOBILE (< 1024px): Carrossel horizontal nativo sincronizado com as barrinhas
-      mm.add('(max-width: 1023px)', () => {
-        const onMobileScroll = () => {
-          const trackCenter = storiesTrack.scrollLeft + storiesTrack.clientWidth / 2;
-          let closestIdx = 0;
-          let minDist = Infinity;
-
-          slides.forEach((slide, i) => {
-            const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
-            const dist = Math.abs(slideCenter - trackCenter);
-            if (dist < minDist) {
-              minDist = dist;
-              closestIdx = i;
-            }
-          });
-          updateStoryUI(closestIdx);
-        };
-
-        storiesTrack.addEventListener('scroll', onMobileScroll, { passive: true });
-        return () => storiesTrack.removeEventListener('scroll', onMobileScroll);
+        }
       });
 
       /* =========================================================
@@ -1941,7 +1869,7 @@
       });
 
       /* =========================================================
-         QUALIFICADOR DE PROPOSTA + SINCRONIA COM OS SLIDES
+         QUALIFICADOR DE PROPOSTA + SINCRONIA
       ========================================================= */
       const selectedServices = new Set();
       let selectedPlace = '';
@@ -1963,8 +1891,7 @@
 
       function syncProposalState() {
         serviceChips.forEach((chip) => {
-          const active = selectedServices.has(chip.dataset.serviceChip);
-          chip.classList.toggle('is-active', active);
+          chip.classList.toggle('is-active', selectedServices.has(chip.dataset.serviceChip));
         });
 
         slideButtons.forEach((btn) => {
