@@ -150,8 +150,8 @@
 
     @media (prefers-color-scheme: dark) {
       .brand-logo-img {
-        filter: invert(1) grayscale(1) brightness(1.85) contrast(1.05);
-        mix-blend-mode: screen;
+        filter: brightness(0) invert(1);
+        mix-blend-mode: normal;
       }
     }
 
@@ -186,15 +186,21 @@
       pointer-events: none;
     }
 
-    #preloader-logo {
-      width: clamp(130px, 15vw, 185px);
-      height: auto;
+    #preloader-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       opacity: 0;
       clip-path: inset(0 100% 0 0);
       filter: blur(6px);
       transform: scale(0.94);
       transform-origin: center center;
       will-change: transform, opacity, filter, clip-path;
+    }
+
+    #preloader-logo {
+      width: clamp(130px, 15vw, 185px);
+      height: auto;
     }
 
     /* =========================================================
@@ -1257,12 +1263,14 @@
   <div id="preloader" aria-hidden="true">
     <div id="preloader-curtain"></div>
     <div id="preloader-stage">
-      <img
-        id="preloader-logo"
-        class="brand-logo-img"
-        src="./assets/logo-paes.png"
-        alt="PAES Serviços"
-      />
+      <div id="preloader-logo-wrap">
+        <img
+          id="preloader-logo"
+          class="brand-logo-img"
+          src="./assets/logo-paes.png"
+          alt="PAES Serviços"
+        />
+      </div>
     </div>
   </div>
 
@@ -1700,6 +1708,7 @@
 
       const preloader = document.getElementById('preloader');
       const preloaderCurtain = document.getElementById('preloader-curtain');
+      const preloaderLogoWrap = document.getElementById('preloader-logo-wrap');
       const preloaderLogo = document.getElementById('preloader-logo');
       const headerLogo = document.getElementById('header-logo');
       const heroVisual = document.getElementById('heroVisual');
@@ -1732,8 +1741,10 @@
       }, 6500);
 
       function runPreloader() {
-        const startRect = preloaderLogo.getBoundingClientRect();
+        gsap.set(preloaderLogoWrap, { scale: 1 });
+        const startRect = preloaderLogoWrap.getBoundingClientRect();
         const endRect = headerLogo.getBoundingClientRect();
+        gsap.set(preloaderLogoWrap, { scale: 0.94 });
 
         const dx = (endRect.left + endRect.width / 2) - (startRect.left + startRect.width / 2);
         const dy = (endRect.top + endRect.height / 2) - (startRect.top + startRect.height / 2);
@@ -1747,7 +1758,7 @@
         });
 
         // Ato 1: Logo se formando no centro
-        tl.to(preloaderLogo, {
+        tl.to(preloaderLogoWrap, {
           opacity: 1,
           clipPath: 'inset(0 0% 0 0)',
           filter: 'blur(0px)',
@@ -1757,21 +1768,21 @@
         })
         .to({}, { duration: 0.16 })
         // Ato 2: Desfaz sutilmente e escorrega para o canto superior esquerdo
-        .to(preloaderLogo, {
+        .to(preloaderLogoWrap, {
           x: dx,
           y: dy,
           scale: targetScale,
           duration: 0.9,
           ease: 'expo.inOut'
         }, 'move')
-        .to(preloaderLogo, {
+        .to(preloaderLogoWrap, {
           opacity: 0.4,
           filter: 'blur(3.5px)',
           duration: 0.38,
           ease: 'power2.in'
         }, 'move')
         // Ato 3: Reforma nítida na ponta esquerda superior e PERMANECE VISÍVEL acima da cortina
-        .to(preloaderLogo, {
+        .to(preloaderLogoWrap, {
           opacity: 1,
           filter: 'blur(0px)',
           duration: 0.42,
