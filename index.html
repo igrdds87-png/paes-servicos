@@ -1255,6 +1255,43 @@
         align-items: flex-start;
       }
     }
+
+    /* =========================================================
+       13. HERO MOBILE COMPACTA (<= 768px) — SEM VAZIO NO TOPO
+    ========================================================= */
+    @media (max-width: 768px) {
+      .hero {
+        min-height: auto;
+        justify-content: flex-start;
+        padding-top: calc(var(--header-h) + 36px);
+        padding-bottom: 24px;
+      }
+
+      .hero-grid {
+        gap: 16px;
+      }
+
+      .hero-subtitle {
+        margin-top: 10px;
+      }
+
+      .scroll-cue {
+        margin-top: 12px;
+        padding: 4px 0;
+      }
+
+      .hero-meta {
+        margin-top: 12px;
+        padding-top: 12px;
+        gap: 14px;
+      }
+
+      .hero-visual {
+        margin-top: 0;
+        aspect-ratio: 16 / 10;
+        max-height: 32svh;
+      }
+    }
   </style>
 </head>
 <body class="is-locked">
