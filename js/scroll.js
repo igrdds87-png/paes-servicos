@@ -24,6 +24,9 @@ export function initScrollSystem() {
       touchMultiplier: 1.4,
     });
 
+    // Keep smooth scroll locked until the opening curtain lifts
+    lenis.stop();
+
     if (hasGSAP) {
       lenis.on('scroll', window.ScrollTrigger.update);
       window.gsap.ticker.add((time) => {
@@ -94,8 +97,12 @@ export function initScrollSystem() {
   // 3. Horizontal "Story" Showcase (Desktop Pin+Scrub / Mobile Native Touch Swipe)
   const storyApi = initHorizontalStories(lenis, hasGSAP, prefersReduced);
 
-  // Trigger Hero entrance right as Preloader curtain rises
+  // Trigger Hero entrance right as Preloader curtain rises (150ms continuity offset)
   function playHeroReveal() {
+    if (lenis) {
+      lenis.start();
+    }
+
     if (!hasGSAP || prefersReduced) return;
 
     const tl = window.gsap.timeline({ defaults: { ease: 'power3.out' } });
@@ -103,17 +110,24 @@ export function initScrollSystem() {
       y: 0,
       opacity: 1,
       duration: 0.95,
-      stagger: 0.09,
-      delay: 0.18,
-    }).to(
-      '.hero-media-reveal',
-      {
-        clipPath: 'inset(0% 0% 0% 0%)',
-        opacity: 1,
-        duration: 1.15,
-      },
-      0.22
-    );
+      stagger: 0.085,
+      delay: 0.15,
+    })
+      .to(
+        '.hero-media-reveal',
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          opacity: 1,
+          duration: 1.1,
+        },
+        0.15
+      )
+      .fromTo(
+        '.hero__image',
+        { yPercent: 5, scale: 1.1 },
+        { yPercent: 0, scale: 1.05, duration: 1.25, ease: 'power3.out' },
+        0.15
+      );
 
     // Refresh ScrollTrigger measurements once layout settles
     window.setTimeout(() => {
@@ -277,12 +291,19 @@ function initHorizontalStories(lenis, hasGSAP, prefersReduced) {
     });
 
     mm.add(`(max-width: ${DESKTOP_BP}px)`, () => {
-      if (hintTextEl) hintTextEl.textContent = 'Deslize lateralmente para explorar';
+      if (hintTextEl) hintTextEl.textContent = 'Deslize para avançar pelos serviços';
       desktopTrigger = null;
       window.gsap.set(track, { clearProps: 'transform' });
       updateStoryHUD(0);
     });
   } else {
+    if (hintTextEl) {
+      const isTouchOrSmall =
+        window.innerWidth <= DESKTOP_BP || window.matchMedia('(pointer: coarse)').matches;
+      hintTextEl.textContent = isTouchOrSmall
+        ? 'Deslize para avançar pelos serviços'
+        : 'Role para avançar pelos serviços';
+    }
     updateStoryHUD(0);
   }
 

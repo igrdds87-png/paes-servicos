@@ -26,42 +26,32 @@
 </head>
 <body>
   <!-- ======================================================================
-       PRELOADER — Minimalist Geometric Monogram Draw (~4.8s + Curtain Wipe)
+       PRELOADER — Editorial Architectural Opening (~4.0s + Curtain Wipe)
        ====================================================================== -->
-  <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Carregando PAES Serviços">
-    <div class="preloader__inner">
-      <svg
-        class="preloader__mark"
-        viewBox="0 0 80 80"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <!-- Architectural hairline inspired by the PAES geometric P monogram -->
-        <path
-          id="preloader-stroke"
-          class="preloader__stroke"
-          d="M18 60 V26 C18 16 24 12 36 12 H46 C58 12 64 19 64 31 C64 43 58 50 46 50 H30 C23 50 18 54 18 60 Z"
-        />
-        <line
-          id="preloader-bar-line"
-          class="preloader__inner-bar"
-          x1="20"
-          y1="31"
-          x2="48"
-          y2="31"
-        />
-        <circle id="preloader-dot" class="preloader__dot" cx="24" cy="63" r="3.4" />
-      </svg>
+  <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Abrindo PAES Serviços">
+    <div class="preloader__lines" aria-hidden="true">
+      <span class="preloader__line preloader__line--left" id="preloader-line-left"></span>
+      <span class="preloader__line preloader__line--right" id="preloader-line-right"></span>
+    </div>
 
-      <div class="preloader__meta">
-        <div class="preloader__track" aria-hidden="true">
-          <div class="preloader__bar" id="preloader-bar"></div>
-        </div>
-        <div class="preloader__row">
-          <span class="preloader__label">PAES · Facilities</span>
-          <span class="preloader__percent" id="preloader-percent">00%</span>
-        </div>
+    <div class="preloader__stage">
+      <div class="preloader__wordmark-mask">
+        <span class="preloader__wordmark" id="preloader-wordmark">PAES</span>
+      </div>
+
+      <div class="preloader__frame" id="preloader-frame" aria-hidden="true">
+        <img
+          src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=960&q=80"
+          alt=""
+          class="preloader__photo"
+          id="preloader-photo"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+
+      <div class="preloader__caption-mask">
+        <span class="preloader__caption" id="preloader-caption">SERVIÇOS · MACAPÁ</span>
       </div>
     </div>
   </div>
@@ -200,12 +190,12 @@
           <div class="reveal-clip">
             <span class="eyebrow">A Tese Operacional</span>
             <h2 class="section-title" style="margin-top: 1rem;">
-              Precisão operacional para eliminar fricções do seu dia a dia.
+              Operação sob controle para você focar no seu negócio.
             </h2>
           </div>
           <p class="lead-text reveal-clip">
-            Mais do que alocar profissionais, estruturamos rotinas auditáveis, gestão próxima e
-            reposição ágil para garantir ambientes impecáveis com previsibilidade de custos.
+            Mais do que alocar profissionais, estruturamos rotinas claras, supervisão próxima e
+            reposição ágil para manter ambientes impecáveis com previsibilidade de custos.
           </p>
         </div>
 

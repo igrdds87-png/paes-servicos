@@ -1,10 +1,11 @@
 /**
  * PAES Serviços — Interactive B2B Proposal Qualifier -> WhatsApp
+ * Syncs bidirectionally with the 8 horizontal story slides without disrupting scroll position.
  */
 
 const WHATSAPP_NUMBER = '5596981413331';
 
-export function initQualifier(scrollToTarget) {
+export function initQualifier() {
   const serviceChips = Array.from(document.querySelectorAll('[data-service-chip]'));
   const locationChips = Array.from(document.querySelectorAll('[data-location-chip]'));
   const summaryEl = document.getElementById('qualifier-summary');
@@ -41,6 +42,24 @@ export function initQualifier(scrollToTarget) {
   }
 
   function syncUI() {
+    // Sync qualifier chips
+    serviceChips.forEach((chip) => {
+      const name = chip.dataset.serviceChip;
+      chip.setAttribute('aria-pressed', String(selectedServices.has(name)));
+    });
+
+    // Sync slide buttons ("Incluir na proposta" <-> "Incluído ✓")
+    storySelectBtns.forEach((btn) => {
+      const name = btn.dataset.selectService;
+      const isIncluded = selectedServices.has(name);
+      const labelSpan = btn.querySelector('span');
+      btn.classList.toggle('is-included', isIncluded);
+      btn.setAttribute('aria-pressed', String(isIncluded));
+      if (labelSpan) {
+        labelSpan.textContent = isIncluded ? 'Incluído ✓' : 'Incluir na proposta';
+      }
+    });
+
     const message = buildWhatsAppMessage();
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     submitBtn.href = url;
@@ -64,20 +83,20 @@ export function initQualifier(scrollToTarget) {
     summaryEl.innerHTML = `${parts.join(' &nbsp;·&nbsp; ')}`;
   }
 
-  // Multi-select services
+  function toggleService(name) {
+    if (!name) return;
+    if (selectedServices.has(name)) {
+      selectedServices.delete(name);
+    } else {
+      selectedServices.add(name);
+    }
+    syncUI();
+  }
+
+  // Multi-select services in qualifier
   serviceChips.forEach((chip) => {
     chip.addEventListener('click', () => {
-      const name = chip.dataset.serviceChip;
-      if (!name) return;
-
-      if (selectedServices.has(name)) {
-        selectedServices.delete(name);
-        chip.setAttribute('aria-pressed', 'false');
-      } else {
-        selectedServices.add(name);
-        chip.setAttribute('aria-pressed', 'true');
-      }
-      syncUI();
+      toggleService(chip.dataset.serviceChip);
     });
   });
 
@@ -87,9 +106,7 @@ export function initQualifier(scrollToTarget) {
       const loc = chip.dataset.locationChip;
       if (!loc) return;
 
-      const isAlreadySelected = selectedLocation === loc;
-      selectedLocation = isAlreadySelected ? '' : loc;
-
+      selectedLocation = selectedLocation === loc ? '' : loc;
       locationChips.forEach((c) => {
         c.setAttribute('aria-pressed', String(c.dataset.locationChip === selectedLocation));
       });
@@ -97,22 +114,10 @@ export function initQualifier(scrollToTarget) {
     });
   });
 
-  // Allow clicking "Incluir na proposta" inside any Story slide
+  // Slide button toggles inclusion in place without jumping scroll position
   storySelectBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const serviceName = btn.dataset.selectService;
-      if (!serviceName) return;
-
-      selectedServices.add(serviceName);
-      const matchingChip = serviceChips.find((c) => c.dataset.serviceChip === serviceName);
-      if (matchingChip) {
-        matchingChip.setAttribute('aria-pressed', 'true');
-      }
-      syncUI();
-
-      if (typeof scrollToTarget === 'function') {
-        scrollToTarget('#proposta');
-      }
+      toggleService(btn.dataset.selectService);
     });
   });
 

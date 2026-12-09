@@ -54,7 +54,7 @@ function initNavigation(scrollToTarget) {
 
 function bootstrap() {
   const scroll = initScrollSystem();
-  initQualifier(scroll.scrollToTarget);
+  initQualifier();
   initNavigation(scroll.scrollToTarget);
   initPreloader(scroll.playHeroReveal);
 }
