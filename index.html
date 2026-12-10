@@ -597,13 +597,10 @@
     }
 
     .stories-viewport {
-      height: 100svh;
-      max-height: 100svh;
-      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: calc(var(--header-h) + 18px) 0 22px;
+      gap: 24px;
+      padding: clamp(64px, 10vh, 112px) 0 clamp(48px, 8vh, 88px);
     }
 
     .stories-head-wrap {
@@ -659,29 +656,53 @@
       transform: scaleX(1);
     }
 
-    .stories-track-wrap {
-      flex: 1;
-      min-height: 0;
-      display: flex;
-      align-items: center;
+    /* Carrossel horizontal automático e contínuo (estilo álbum) */
+    .areas-carousel-wrapper {
+      position: relative;
       width: 100%;
       overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
     }
 
-    .stories-track {
+    .areas-carousel-track {
       display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
       align-items: stretch;
-      gap: 24px;
-      padding-left: var(--gutter);
-      padding-right: var(--gutter);
-      will-change: transform;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-behavior: auto !important;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 12px 0;
+      cursor: grab;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .areas-carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .areas-carousel-track:active,
+    .areas-carousel-track.is-dragging {
+      cursor: grabbing;
+    }
+
+    .areas-carousel-track > * {
+      flex: 0 0 320px;
+      max-width: 82vw;
+      user-select: none;
+    }
+
+    .areas-carousel-track img {
+      -webkit-user-drag: none;
+      pointer-events: none;
     }
 
     .service-slide {
-      flex: 0 0 clamp(620px, 64vw, 840px);
-      height: clamp(320px, 56svh, 460px);
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
+      display: flex;
+      flex-direction: column;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
@@ -690,7 +711,8 @@
 
     .service-media {
       position: relative;
-      height: 100%;
+      aspect-ratio: 4 / 3;
+      flex-shrink: 0;
       background: var(--surface);
       overflow: hidden;
     }
@@ -710,15 +732,16 @@
     }
 
     .service-body {
-      padding: clamp(22px, 2.8vw, 38px);
+      flex: 1;
+      padding: 22px 24px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
     }
 
     .service-num {
-      font-size: clamp(2rem, 3.2vw, 3rem);
+      font-size: clamp(1.8rem, 2.4vw, 2.3rem);
       font-weight: 200;
       line-height: 1;
       letter-spacing: -0.04em;
@@ -727,16 +750,16 @@
     }
 
     .service-info h3 {
-      margin-top: 12px;
-      font-size: clamp(1.35rem, 2vw, 1.85rem);
+      margin-top: 10px;
+      font-size: clamp(1.2rem, 1.6vw, 1.4rem);
       font-weight: 300;
       letter-spacing: -0.025em;
       line-height: 1.15;
     }
 
     .service-info p {
-      margin-top: 10px;
-      font-size: 14px;
+      margin-top: 8px;
+      font-size: 13.5px;
       color: var(--text-muted);
       line-height: 1.58;
     }
@@ -1204,20 +1227,10 @@
         justify-self: start;
       }
 
-      /* Stories Mobile: Mesmo efeito editorial de rolagem lateral do PC */
+      /* Carrossel de áreas no mobile */
       .stories-viewport {
-        padding: calc(var(--header-h) + 14px) 0 18px;
-      }
-
-      .stories-track {
-        gap: 14px;
-      }
-
-      .service-slide {
-        flex: 0 0 84vw;
-        height: clamp(390px, 62svh, 480px);
-        grid-template-columns: 1fr;
-        grid-template-rows: 46% 54%;
+        padding: 56px 0 48px;
+        gap: 18px;
       }
 
       .service-body {
@@ -1253,6 +1266,16 @@
       .closing-inner {
         flex-direction: column;
         align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .areas-carousel-track {
+        gap: 14px;
+      }
+
+      .areas-carousel-track > * {
+        flex: 0 0 280px;
       }
     }
 
@@ -1462,8 +1485,8 @@
           </div>
         </div>
 
-        <div class="stories-track-wrap">
-          <div class="stories-track" id="storiesTrack">
+        <div class="areas-carousel-wrapper">
+          <div class="areas-carousel-track" id="areasTrack">
             <article class="service-slide" data-service="Serviços Gerais">
               <div class="service-media">
                 <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80" alt="Serviços Gerais" loading="lazy" />
@@ -1579,7 +1602,7 @@
         </div>
 
         <div class="container stories-hint">
-          <span>Role para avançar pelos serviços →</span>
+          <span>Passe o mouse ou toque para pausar · Arraste para explorar</span>
           <span id="storyActiveLabel">01 — Serviços Gerais</span>
         </div>
       </div>
@@ -1890,11 +1913,10 @@
       });
 
       /* =========================================================
-         STORIES HORIZONTAL UNIFICADO (PC + MOBILE)
+         CARROSSEL AUTOMÁTICO E CONTÍNUO — 8 ÁREAS DE ATUAÇÃO
       ========================================================= */
-      const storiesPin = document.getElementById('storiesPin');
-      const storiesTrack = document.getElementById('storiesTrack');
-      const slides = Array.from(storiesTrack.querySelectorAll('.service-slide'));
+      const areasTrack = document.getElementById('areasTrack');
+      const slides = Array.from(areasTrack.querySelectorAll('.service-slide'));
       const storyBars = Array.from(document.querySelectorAll('#storyBars .story-bar'));
       const storyCurrent = document.getElementById('storyCurrent');
       const storyActiveLabel = document.getElementById('storyActiveLabel');
@@ -1913,27 +1935,128 @@
         });
       }
 
-      const getScrollDistance = () => {
-        return Math.max(0, storiesTrack.scrollWidth - window.innerWidth);
+      // Duplica os 8 cards para criar o loop infinito sem corte
+      // (feito antes do qualificador para que os botões clonados também sincronizem)
+      slides.forEach((card) => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.querySelectorAll('button, a').forEach((el) => el.setAttribute('tabindex', '-1'));
+        areasTrack.appendChild(clone);
+      });
+
+      const firstClone = areasTrack.children[slides.length];
+      const getLoopWidth = () => firstClone.offsetLeft - slides[0].offsetLeft;
+      const getStride = () => (slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : 1);
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const speed = 0.65; // Mais devagar: 0.45 | Mais rápido: 0.9
+      let isPaused = false;
+      let isVisible = true;
+      let resumeTimeout;
+      let scrollPos = 0;
+      let lastIdx = -1;
+
+      const syncFromScroll = () => {
+        const loop = getLoopWidth();
+        scrollPos = loop > 0 ? areasTrack.scrollLeft % loop : areasTrack.scrollLeft;
       };
 
-      gsap.to(storiesTrack, {
-        x: () => -getScrollDistance(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: storiesPin,
-          start: 'top top',
-          end: () => `+=${Math.max(getScrollDistance() * 1.8, window.innerHeight * 4.5)}`,
-          pin: true,
-          scrub: 1.2,
-          invalidateOnRefresh: true,
-          anticipatePin: 1,
-          onUpdate: (self) => {
-            const idx = Math.round(self.progress * (slides.length - 1));
-            updateStoryUI(idx);
-          }
+      const pauseCarousel = () => {
+        isPaused = true;
+        clearTimeout(resumeTimeout);
+      };
+
+      const resumeCarousel = (delay = 0) => {
+        clearTimeout(resumeTimeout);
+        resumeTimeout = setTimeout(() => {
+          syncFromScroll();
+          isPaused = false;
+        }, delay);
+      };
+
+      // Pausa ao passar o mouse (desktop)
+      areasTrack.addEventListener('mouseenter', pauseCarousel);
+      areasTrack.addEventListener('mouseleave', () => resumeCarousel(300));
+
+      // Pausa ao tocar/arrastar (mobile) e retoma suavemente depois
+      areasTrack.addEventListener('touchstart', pauseCarousel, { passive: true });
+      areasTrack.addEventListener('touchend', () => resumeCarousel(1200), { passive: true });
+
+      // Arrastar com o mouse (desktop), sem bloquear cliques nos botões
+      let dragStartX = 0;
+      let dragStartScroll = 0;
+      let isMouseDown = false;
+      let didDrag = false;
+
+      areasTrack.addEventListener('mousedown', (e) => {
+        isMouseDown = true;
+        didDrag = false;
+        dragStartX = e.pageX;
+        dragStartScroll = areasTrack.scrollLeft;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isMouseDown) return;
+        const delta = e.pageX - dragStartX;
+        if (Math.abs(delta) > 5) {
+          didDrag = true;
+          areasTrack.classList.add('is-dragging');
+        }
+        if (didDrag) {
+          const loop = getLoopWidth();
+          let next = dragStartScroll - delta;
+          if (loop > 0) next = ((next % loop) + loop) % loop;
+          areasTrack.scrollLeft = next;
         }
       });
+
+      window.addEventListener('mouseup', () => {
+        if (!isMouseDown) return;
+        isMouseDown = false;
+        areasTrack.classList.remove('is-dragging');
+        syncFromScroll();
+      });
+
+      // Evita que um arraste dispare clique acidental no botão do card
+      areasTrack.addEventListener('click', (e) => {
+        if (didDrag) {
+          e.preventDefault();
+          e.stopPropagation();
+          didDrag = false;
+        }
+      }, true);
+
+      // Mantém contador e barrinhas sincronizados com o card em destaque
+      areasTrack.addEventListener('scroll', () => {
+        const stride = getStride();
+        if (stride <= 0) return;
+        const idx = Math.round(areasTrack.scrollLeft / stride) % slides.length;
+        if (idx !== lastIdx) {
+          lastIdx = idx;
+          updateStoryUI(idx);
+        }
+      }, { passive: true });
+
+      // Economiza processamento quando a seção está fora da tela
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          isVisible = entries[0].isIntersecting;
+        }).observe(areasTrack);
+      }
+
+      function animateCarousel() {
+        if (!isPaused && isVisible && !isMouseDown && !prefersReducedMotion) {
+          scrollPos += speed;
+          const loop = getLoopWidth();
+          if (loop > 0 && scrollPos >= loop) {
+            scrollPos -= loop;
+          }
+          areasTrack.scrollLeft = scrollPos;
+        }
+        requestAnimationFrame(animateCarousel);
+      }
+
+      requestAnimationFrame(animateCarousel);
 
       /* =========================================================
          MENU MOBILE
