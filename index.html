@@ -1602,7 +1602,7 @@
         </div>
 
         <div class="container stories-hint">
-          <span>Passe o mouse ou toque para pausar · Arraste para explorar</span>
+          <span>Toque ou arraste para pausar · Retoma sozinho</span>
           <span id="storyActiveLabel">01 — Serviços Gerais</span>
         </div>
       </div>
@@ -1974,13 +1974,47 @@
         }, delay);
       };
 
-      // Pausa ao passar o mouse (desktop)
-      areasTrack.addEventListener('mouseenter', pauseCarousel);
-      areasTrack.addEventListener('mouseleave', () => resumeCarousel(300));
+      // REGRA: passar o mouse ou apenas encostar o dedo NÃO pausa.
+      // Só pausa quando o usuário CLICA/TOCA (tap) ou ARRASTA; depois retoma sozinho.
+      const DRAG_RESUME_DELAY = 1500;
+      const CLICK_RESUME_DELAY = 3000;
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let isTouching = false;
+      let touchDragged = false;
 
-      // Pausa ao tocar/arrastar (mobile) e retoma suavemente depois
-      areasTrack.addEventListener('touchstart', pauseCarousel, { passive: true });
-      areasTrack.addEventListener('touchend', () => resumeCarousel(1200), { passive: true });
+      // Mobile: só pausa se o dedo arrastar na horizontal (rolagem vertical da página não pausa)
+      areasTrack.addEventListener('touchstart', (e) => {
+        isTouching = true;
+        touchDragged = false;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      areasTrack.addEventListener('touchmove', (e) => {
+        if (touchDragged) return;
+        const dx = e.touches[0].clientX - touchStartX;
+        const dy = e.touches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) {
+          touchDragged = true;
+          pauseCarousel();
+        }
+      }, { passive: true });
+
+      const endTouch = () => {
+        isTouching = false;
+        if (touchDragged) resumeCarousel(DRAG_RESUME_DELAY);
+      };
+      areasTrack.addEventListener('touchend', endTouch, { passive: true });
+      areasTrack.addEventListener('touchcancel', endTouch, { passive: true });
+
+      // Desktop: trackpad/roda na horizontal conta como arrastar (rolagem vertical não pausa)
+      areasTrack.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+          pauseCarousel();
+          resumeCarousel(DRAG_RESUME_DELAY);
+        }
+      }, { passive: true });
 
       // Arrastar com o mouse (desktop), sem bloquear cliques nos botões
       let dragStartX = 0;
@@ -1992,19 +2026,21 @@
         isMouseDown = true;
         didDrag = false;
         dragStartX = e.pageX;
-        dragStartScroll = areasTrack.scrollLeft;
       });
 
       window.addEventListener('mousemove', (e) => {
         if (!isMouseDown) return;
-        const delta = e.pageX - dragStartX;
-        if (Math.abs(delta) > 5) {
+        if (!didDrag && Math.abs(e.pageX - dragStartX) > 5) {
           didDrag = true;
+          pauseCarousel();
           areasTrack.classList.add('is-dragging');
+          // Ancora o arraste na posição atual (o carrossel seguia girando até aqui)
+          dragStartX = e.pageX;
+          dragStartScroll = areasTrack.scrollLeft;
         }
         if (didDrag) {
           const loop = getLoopWidth();
-          let next = dragStartScroll - delta;
+          let next = dragStartScroll - (e.pageX - dragStartX);
           if (loop > 0) next = ((next % loop) + loop) % loop;
           areasTrack.scrollLeft = next;
         }
@@ -2014,20 +2050,27 @@
         if (!isMouseDown) return;
         isMouseDown = false;
         areasTrack.classList.remove('is-dragging');
-        syncFromScroll();
+        if (didDrag) resumeCarousel(DRAG_RESUME_DELAY);
       });
 
-      // Evita que um arraste dispare clique acidental no botão do card
+      // Clique/toque: pausa (se não foi arraste) e retoma depois; arraste não dispara clique acidental
       areasTrack.addEventListener('click', (e) => {
         if (didDrag) {
           e.preventDefault();
           e.stopPropagation();
           didDrag = false;
+          return;
         }
+        pauseCarousel();
+        resumeCarousel(CLICK_RESUME_DELAY);
       }, true);
 
       // Mantém contador e barrinhas sincronizados com o card em destaque
       areasTrack.addEventListener('scroll', () => {
+        // Enquanto o usuário controla (inércia do swipe/trackpad), adia a retomada
+        if (isPaused && !isTouching && !isMouseDown && touchDragged) {
+          resumeCarousel(DRAG_RESUME_DELAY);
+        }
         const stride = getStride();
         if (stride <= 0) return;
         const idx = Math.round(areasTrack.scrollLeft / stride) % slides.length;
@@ -2045,7 +2088,7 @@
       }
 
       function animateCarousel() {
-        if (!isPaused && isVisible && !isMouseDown && !prefersReducedMotion) {
+        if (!isPaused && isVisible && !prefersReducedMotion) {
           scrollPos += speed;
           const loop = getLoopWidth();
           if (loop > 0 && scrollPos >= loop) {
