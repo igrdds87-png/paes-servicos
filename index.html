@@ -11,6 +11,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
 
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('paes-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <style>
     /* =========================================================
        1. TOKENS & TEMA AUTOMÁTICO (CLARO / ESCURO DO SISTEMA)
@@ -40,8 +51,32 @@
       --ease-heavy: cubic-bezier(0.76, 0, 0.24, 1);
     }
 
+    :root[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0B111B;
+      --bg-elevated: #101826;
+      --surface: #141E30;
+      --surface-hover: #1B2840;
+      --text: #ECF2FA;
+      --text-muted: #97A9C2;
+      --text-subtle: #6D819C;
+      --accent: #8FAFD8;
+      --accent-strong: #DCE7F7;
+      --accent-contrast: #0B111B;
+      --border: rgba(154, 180, 214, 0.12);
+      --border-strong: rgba(154, 180, 214, 0.26);
+      --header-bg: rgba(11, 17, 27, 0.82);
+      --img-tint: rgba(11, 17, 27, 0.24);
+      --chip-active-bg: #8FAFD8;
+      --chip-active-text: #0B111B;
+    }
+
     @media (prefers-color-scheme: dark) {
-      :root {
+      :root:not([data-theme="light"]) {
         --bg: #0B111B;
         --bg-elevated: #101826;
         --surface: #141E30;
@@ -148,8 +183,13 @@
       -webkit-user-drag: none;
     }
 
+    :root[data-theme="dark"] .brand-logo-img {
+      filter: brightness(0) invert(1);
+      mix-blend-mode: normal;
+    }
+
     @media (prefers-color-scheme: dark) {
-      .brand-logo-img {
+      :root:not([data-theme="light"]) .brand-logo-img {
         filter: brightness(0) invert(1);
         mix-blend-mode: normal;
       }
@@ -240,15 +280,23 @@
       opacity: 0;
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-left: auto;
+    }
+
     .header-nav {
       display: flex;
       align-items: center;
-      gap: 30px;
+      gap: 24px;
     }
 
     .header-nav a {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 400;
+      letter-spacing: 0.02em;
       color: var(--text-muted);
       transition: color 0.25s ease;
     }
@@ -257,23 +305,36 @@
       color: var(--text);
     }
 
-    .header-cta {
+    .theme-toggle {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 9px 18px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      font-size: 12.5px;
-      font-weight: 400;
-      color: var(--text);
-      transition: background-color 0.25s ease, border-color 0.25s ease;
+      flex-shrink: 0;
+      transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
     }
 
-    .header-cta:hover {
-      background: var(--surface-hover);
-      border-color: var(--accent);
+    .theme-toggle:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: var(--surface);
+    }
+
+    .theme-toggle svg {
+      width: 15px;
+      height: 15px;
+      display: none;
+    }
+
+    .theme-toggle[data-mode="system"] .icon-system,
+    .theme-toggle[data-mode="light"] .icon-light,
+    .theme-toggle[data-mode="dark"] .icon-dark {
+      display: block;
     }
 
     .menu-toggle {
@@ -1111,9 +1172,16 @@
         border-bottom-color: transparent;
       }
 
-      .header-nav,
-      .header-cta {
+      .header-nav {
         display: none;
+      }
+
+      .header-right {
+        gap: 8px;
+      }
+
+      .theme-toggle {
+        border-color: transparent;
       }
 
       .menu-toggle {
@@ -1346,24 +1414,49 @@
         />
       </a>
 
-      <nav class="header-nav" aria-label="Navegação principal">
-        <a href="#servicos">Serviços</a>
-        <a href="#metodo">Método</a>
-        <a href="#reserva-paes">Reserva PAES</a>
-      </nav>
+      <div class="header-right">
+        <nav class="header-nav" aria-label="Navegação principal">
+          <a href="#servicos">Serviços</a>
+          <a href="#metodo">Método</a>
+          <a href="#reserva-paes">Reserva PAES</a>
+        </nav>
 
-      <a href="#proposta" class="header-cta">Solicitar Proposta</a>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          data-mode="system"
+          aria-label="Alternar tema (Sistema)"
+          title="Tema: Automático (Sistema)"
+        >
+          <!-- Sistema (meia-lua / contraste) -->
+          <svg class="icon-system" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3v18" />
+            <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
+          </svg>
+          <!-- Claro (sol) -->
+          <svg class="icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56" />
+          </svg>
+          <!-- Escuro (lua) -->
+          <svg class="icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z" />
+          </svg>
+        </button>
 
-      <button
-        type="button"
-        class="menu-toggle"
-        id="menuToggle"
-        aria-label="Abrir menu"
-        aria-expanded="false"
-      >
-        <span></span>
-        <span></span>
-      </button>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -1602,8 +1695,7 @@
         </div>
 
         <div class="container stories-hint">
-          <span>Toque ou arraste para pausar · Retoma sozinho</span>
-          <span id="storyActiveLabel">01 — Serviços Gerais</span>
+          <span>Toque ou arraste para pausar</span>
         </div>
       </div>
     </section>
@@ -1919,15 +2011,12 @@
       const slides = Array.from(areasTrack.querySelectorAll('.service-slide'));
       const storyBars = Array.from(document.querySelectorAll('#storyBars .story-bar'));
       const storyCurrent = document.getElementById('storyCurrent');
-      const storyActiveLabel = document.getElementById('storyActiveLabel');
 
       function updateStoryUI(index) {
         const clamped = Math.max(0, Math.min(slides.length - 1, index));
         const num = String(clamped + 1).padStart(2, '0');
-        const serviceName = slides[clamped].dataset.service || '';
 
         storyCurrent.textContent = num;
-        storyActiveLabel.textContent = `${num} — ${serviceName}`;
 
         storyBars.forEach((bar, i) => {
           bar.classList.toggle('is-done', i < clamped);
@@ -2205,6 +2294,58 @@
           syncProposalState();
         });
       });
+
+      /* =========================================================
+         SELETOR DE TEMA (SISTEMA / CLARO / ESCURO)
+      ========================================================= */
+      const themeToggle = document.getElementById('themeToggle');
+      const themeLabels = {
+        system: 'Automático (Sistema)',
+        light: 'Claro',
+        dark: 'Escuro'
+      };
+
+      function getSavedTheme() {
+        try {
+          const val = localStorage.getItem('paes-theme');
+          if (val === 'light' || val === 'dark') return val;
+        } catch (e) {}
+        return 'system';
+      }
+
+      function applyTheme(mode, notify = false) {
+        if (mode === 'light' || mode === 'dark') {
+          document.documentElement.setAttribute('data-theme', mode);
+          try { localStorage.setItem('paes-theme', mode); } catch (e) {}
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          try { localStorage.removeItem('paes-theme'); } catch (e) {}
+        }
+        if (themeToggle) {
+          themeToggle.dataset.mode = mode;
+          const label = `Tema: ${themeLabels[mode]}`;
+          themeToggle.setAttribute('aria-label', `${label} — clique para alternar`);
+          themeToggle.setAttribute('title', label);
+        }
+        if (notify) showToast(`Tema: ${themeLabels[mode]}`);
+      }
+
+      if (themeToggle) {
+        applyTheme(getSavedTheme(), false);
+        themeToggle.addEventListener('click', () => {
+          const current = themeToggle.dataset.mode || 'system';
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          let next;
+          if (current === 'system') {
+            next = prefersDark ? 'light' : 'dark';
+          } else if (current === (prefersDark ? 'light' : 'dark')) {
+            next = prefersDark ? 'dark' : 'light';
+          } else {
+            next = 'system';
+          }
+          applyTheme(next, true);
+        });
+      }
 
       syncProposalState();
     })();
